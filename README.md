@@ -9,27 +9,65 @@ Apex Dash is a Formula 1 smart dashboard ecosystem that connects a native Androi
 
 The result is a portable mini F1 information display that can show the next race, standings, constructors, calendar, qualifying data, and latest winner directly on the OLED.
 
+---
+
+## Project Poster
+
+![Apex Dash Poster](images/poster.png)
+
+---
+
 ## Project Preview
 
 ### App Screenshots
 
 The app screenshots are shown in the exact workflow order: dashboard, data view, hardware control, and settings.
 
-| 1. Dashboard | 2. Standings / Data |
-| --- | --- |
-| <img src="./images/SS1.jpg" alt="Apex Dash home dashboard screen" width="360"> | <img src="./images/SS2.jpg" alt="Apex Dash standings and next race screen" width="360"> |
+<table>
+  <tr>
+    <td align="center"><b>1. Dashboard</b></td>
+    <td align="center"><b>2. Standings / Data</b></td>
+  </tr>
+  <tr>
+    <td><img src="images/SS1.jpg" alt="Apex Dash home dashboard screen" width="360"></td>
+    <td><img src="images/SS2.jpg" alt="Apex Dash standings and next race screen" width="360"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>3. Garage / BLE Control</b></td>
+    <td align="center"><b>4. Settings</b></td>
+  </tr>
+  <tr>
+    <td><img src="images/SS3.jpg" alt="Apex Dash ESP32 OLED control screen" width="360"></td>
+    <td><img src="images/SS4.jpg" alt="Apex Dash settings screen" width="360"></td>
+  </tr>
+</table>
 
-| 3. Garage / BLE Control | 4. Settings |
-| --- | --- |
-| <img src="./images/SS3.jpg" alt="Apex Dash ESP32 OLED control screen" width="360"> | <img src="./images/SS4.jpg" alt="Apex Dash settings screen" width="360"> |
+---
 
 ### Device Flow
 
 The device images follow the build and usage flow: hardware assembly, boot/advertising, then live OLED data.
 
-| 1. ESP32 + OLED Hardware | 2. BLE Advertising State | 3. Live F1 Data on OLED |
-| --- | --- | --- |
-| <img src="./images/1.webp" alt="ESP32 connected with OLED display module" width="300"> | <img src="./images/2.webp" alt="ApexDash OLED ready and BLE advertising" width="300"> | <img src="./images/3.webp" alt="ApexDash OLED showing latest F1 winner data" width="300"> |
+<table>
+  <tr>
+    <td align="center"><b>1. ESP32 + OLED Hardware</b></td>
+    <td align="center"><b>2. BLE Advertising State</b></td>
+    <td align="center"><b>3. Live F1 Data on OLED</b></td>
+  </tr>
+  <tr>
+    <td><img src="images/1.webp" alt="ESP32 connected with OLED display module" width="300"></td>
+    <td><img src="images/2.webp" alt="ApexDash OLED ready and BLE advertising" width="300"></td>
+    <td><img src="images/3.webp" alt="ApexDash OLED showing latest F1 winner data" width="300"></td>
+  </tr>
+</table>
+
+---
+
+### System Flowchart
+
+![System Flowchart](images/flowchart.png)
+
+---
 
 ## What It Does
 
@@ -66,6 +104,8 @@ F1SmartDashboard/
 |-- docs/                         # Publishing and setup documents
 |-- ApexDash.apk                  # Ready-to-install Android APK
 `-- images/
+    |-- poster.png                # Project poster
+    |-- flowchart.png             # System flowchart
     |-- SS1.jpg                   # App screenshot 1
     |-- SS2.jpg                   # App screenshot 2
     |-- SS3.jpg                   # App screenshot 3
@@ -138,7 +178,7 @@ Example OLED frame:
 8. Open Standings or Garage and send a page to the OLED.
 9. The OLED displays the selected F1 page and keeps cached data available.
 
-Full instructions are available in [docs/SETUP_AND_WORKFLOW.md](./docs/SETUP_AND_WORKFLOW.md).
+Full instructions are available in [docs/SETUP_AND_WORKFLOW.md](docs/SETUP_AND_WORKFLOW.md).
 
 ## Build the Android App
 
@@ -183,24 +223,15 @@ Recommended board:
 ESP32 Dev Module
 ```
 
-More details are available in [docs/HARDWARE_UPLOAD.md](./docs/HARDWARE_UPLOAD.md).
+More details are available in [docs/HARDWARE_UPLOAD.md](docs/HARDWARE_UPLOAD.md).
 
 ## Documentation
 
-- [Project Description](./docs/PROJECT_DESCRIPTION.md)
-- [Setup and Workflow](./docs/SETUP_AND_WORKFLOW.md)
-- [Hardware Upload Guide](./docs/HARDWARE_UPLOAD.md)
-- [BLE Protocol](./docs/BLE_PROTOCOL.md)
-- [Publishing Checklist](./docs/PUBLISHING_CHECKLIST.md)
-
-## Publishing Notes
-
-For GitHub, project portfolios, and hackathon/project-submission platforms, use this README as the main project page. It already includes the screenshots in the requested order:
-
-```text
-App screenshots: images/SS1, images/SS2, images/SS3, images/SS4
-Device images:   images/1, images/2, images/3
-```
+- [Project Description](docs/PROJECT_DESCRIPTION.md)
+- [Setup and Workflow](docs/SETUP_AND_WORKFLOW.md)
+- [Hardware Upload Guide](docs/HARDWARE_UPLOAD.md)
+- [BLE Protocol](docs/BLE_PROTOCOL.md)
+- [Publishing Checklist](docs/PUBLISHING_CHECKLIST.md)
 
 ## Credits
 
