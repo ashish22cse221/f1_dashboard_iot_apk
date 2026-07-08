@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apex Dash | F1 Smart Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Hanken+Grotesk:wght@400;500;700;800&family=JetBrains+Mono:wght@600;700&family=Material+Symbols+Outlined:wght@300..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="website/styles.css">
+</head>
+<body data-page="home">
+  <div class="speed-lines" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Apex Dash home">
+      <span class="material-symbols-outlined">speed</span>
+      <span>APEX DASH</span>
+    </a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a class="active" href="index.html">Dashboard</a>
+      <a href="website/standings.html">Standings</a>
+      <a href="website/calendar.html">Calendar</a>
+      <a href="website/drivers.html">Drivers</a>
+      <a href="website/project.html">Project</a>
+    </nav>
+    <div class="status-chip" id="apiStatus"><span></span>Syncing</div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <img class="hero-bg" src="IMAGES/bg.webp" alt="">
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <p class="eyebrow">Jolpica powered race intelligence</p>
+        <h1>APEX DASH</h1>
+        <p class="hero-copy">A brutal F1 command cockpit for race schedules, championship pressure, qualifying pace, winners, and project intel.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="website/standings.html"><span class="material-symbols-outlined">leaderboard</span>Open standings</a>
+          <a class="btn ghost" href="website/calendar.html"><span class="material-symbols-outlined">event_upcoming</span>Next race</a>
+        </div>
+      </div>
+      <img class="hero-car" src="IMAGES/fg.webp" alt="Formula racing car foreground">
+      <aside class="race-tile glass">
+        <p class="eyebrow">Next event</p>
+        <h2 data-next-name>Loading Grand Prix</h2>
+        <p data-next-place>Checking live calendar</p>
+        <div class="countdown" data-countdown>
+          <div><strong>--</strong><span>Days</span></div>
+          <div><strong>--</strong><span>Hrs</span></div>
+          <div><strong>--</strong><span>Min</span></div>
+        </div>
+      </aside>
+      <div class="hud-stack" aria-hidden="true">
+        <span>DRS READY</span>
+        <span>ERS DEPLOY</span>
+        <span>SECTOR DELTA</span>
+      </div>
+    </section>
+
+    <section class="dashboard-grid">
+      <article class="panel wide">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Championship signal</p>
+            <h2>Top drivers</h2>
+          </div>
+          <a class="text-link" href="website/standings.html">Full table</a>
+        </div>
+        <div class="driver-strip" data-driver-strip></div>
+      </article>
+
+      <article class="panel winner-card">
+        <p class="eyebrow">Latest winner</p>
+        <div class="winner-number" data-winner-number>--</div>
+        <h2 data-winner-driver>Loading</h2>
+        <p data-winner-detail>Fetching latest result</p>
+      </article>
+
+      <article class="panel">
+        <p class="eyebrow">Live modules</p>
+        <div class="module-list">
+          <a href="website/calendar.html"><span class="material-symbols-outlined">event</span>Race calendar</a>
+          <a href="website/standings.html"><span class="material-symbols-outlined">groups</span>Constructor order</a>
+          <a href="website/drivers.html"><span class="material-symbols-outlined">person_search</span>Driver focus</a>
+          <a href="website/project.html"><span class="material-symbols-outlined">hub</span>Project showcase</a>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Mobile navigation">
+    <a class="active" href="index.html"><span class="material-symbols-outlined">dashboard</span>Dash</a>
+    <a href="website/standings.html"><span class="material-symbols-outlined">leaderboard</span>Standings</a>
+    <a href="website/calendar.html"><span class="material-symbols-outlined">event</span>Calendar</a>
+    <a href="website/project.html"><span class="material-symbols-outlined">info</span>Project</a>
+  </nav>
+  <script src="website/app.js"></script>
+</body>
+</html>

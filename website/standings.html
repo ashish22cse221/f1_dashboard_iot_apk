@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apex Dash | Standings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Hanken+Grotesk:wght@400;500;700;800&family=JetBrains+Mono:wght@600;700&family=Material+Symbols+Outlined:wght@300..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="standings">
+  <div class="speed-lines" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="../index.html"><span class="material-symbols-outlined">speed</span><span>APEX DASH</span></a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="../index.html">Dashboard</a>
+      <a class="active" href="standings.html">Standings</a>
+      <a href="calendar.html">Calendar</a>
+      <a href="drivers.html">Drivers</a>
+      <a href="project.html">Project</a>
+    </nav>
+    <div class="status-chip" id="apiStatus"><span></span>Syncing</div>
+  </header>
+  <main>
+    <section class="page-hero">
+      <div>
+        <p class="eyebrow">Live championship order</p>
+        <h1>Standings</h1>
+      </div>
+    </section>
+
+    <section class="page-grid">
+      <article class="panel full">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Driver standings</p>
+            <h2>World drivers championship</h2>
+          </div>
+          <a class="btn ghost" href="drivers.html"><span class="material-symbols-outlined">person_search</span>Focus mode</a>
+        </div>
+        <div class="data-table" data-driver-table></div>
+      </article>
+
+      <article class="panel full">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Constructor standings</p>
+            <h2>Team championship</h2>
+          </div>
+        </div>
+        <div class="data-table" data-constructor-table></div>
+      </article>
+    </section>
+  </main>
+  <nav class="bottom-nav" aria-label="Mobile navigation">
+    <a href="../index.html"><span class="material-symbols-outlined">dashboard</span>Dash</a>
+    <a class="active" href="standings.html"><span class="material-symbols-outlined">leaderboard</span>Standings</a>
+    <a href="calendar.html"><span class="material-symbols-outlined">event</span>Calendar</a>
+    <a href="project.html"><span class="material-symbols-outlined">info</span>Project</a>
+  </nav>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apex Dash | Project</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Hanken+Grotesk:wght@400;500;700;800&family=JetBrains+Mono:wght@600;700&family=Material+Symbols+Outlined:wght@300..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="project">
+  <div class="speed-lines" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="../index.html"><span class="material-symbols-outlined">speed</span><span>APEX DASH</span></a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="../index.html">Dashboard</a>
+      <a href="standings.html">Standings</a>
+      <a href="calendar.html">Calendar</a>
+      <a href="drivers.html">Drivers</a>
+      <a class="active" href="project.html">Project</a>
+    </nav>
+    <div class="status-chip" id="apiStatus"><span></span>Web app</div>
+  </header>
+  <main>
+    <section class="page-hero">
+      <div>
+        <p class="eyebrow">Apex Dash showcase</p>
+        <h1>Project</h1>
+      </div>
+    </section>
+
+    <section class="dashboard-grid">
+      <article class="panel wide">
+        <p class="eyebrow">Web adaptation</p>
+        <h2>F1 data without ESP BLE or OLED controls</h2>
+        <p class="muted">This version keeps the Android app's racing data experience: next race, calendar, standings, latest winner, qualifying results, offline cache, and responsive cockpit styling. Hardware pairing and OLED command screens were intentionally removed for the web build.</p>
+      </article>
+      <article class="panel">
+        <p class="eyebrow">Data source</p>
+        <h2>Jolpica API</h2>
+        <p class="muted">The dashboard fetches Ergast-compatible Formula 1 JSON from the active Jolpica endpoint and keeps a browser cache for faster repeat visits.</p>
+      </article>
+    </section>
+
+    <section class="panel full">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">App screenshots</p>
+          <h2>Original workflow</h2>
+        </div>
+      </div>
+      <div class="gallery-grid">
+        <img src="../IMAGES/SS1.jpg" alt="Apex Dash dashboard screenshot">
+        <img src="../IMAGES/SS2.jpg" alt="Apex Dash standings screenshot">
+        <img src="../IMAGES/SS3.jpg" alt="Apex Dash garage screenshot">
+        <img src="../IMAGES/SS4.jpg" alt="Apex Dash settings screenshot">
+      </div>
+    </section>
+
+    <section class="panel full">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">Hardware reference</p>
+          <h2>Device build gallery</h2>
+        </div>
+      </div>
+      <div class="device-strip">
+        <img src="../IMAGES/1.webp" alt="ESP32 and OLED hardware">
+        <img src="../IMAGES/2.webp" alt="OLED ready screen">
+        <img src="../IMAGES/3.webp" alt="OLED showing F1 data">
+      </div>
+    </section>
+
+    <section class="repo-card">
+      <div>
+        <p class="eyebrow">Repository</p>
+        <h2>ashish22cse221/f1_dashboard_iot_apk</h2>
+        <p class="muted">Source repo for the Apex Dash Android, ESP32, docs, assets, and this web experience.</p>
+      </div>
+      <a class="btn cyan" href="https://github.com/ashish22cse221/f1_dashboard_iot_apk" target="_blank" rel="noreferrer">
+        <span class="material-symbols-outlined">open_in_new</span>Open GitHub
+      </a>
+    </section>
+  </main>
+  <nav class="bottom-nav" aria-label="Mobile navigation">
+    <a href="../index.html"><span class="material-symbols-outlined">dashboard</span>Dash</a>
+    <a href="standings.html"><span class="material-symbols-outlined">leaderboard</span>Standings</a>
+    <a href="calendar.html"><span class="material-symbols-outlined">event</span>Calendar</a>
+    <a class="active" href="project.html"><span class="material-symbols-outlined">info</span>Project</a>
+  </nav>
+  <script src="app.js"></script>
+</body>
+</html>
