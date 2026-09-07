@@ -1,14 +1,50 @@
 [
     {
-        "merged": "com.apexdash.app-debug-42:/drawable_ic_launcher_foreground.xml.flat",
-        "source": "com.apexdash.app-main-44:/drawable/ic_launcher_foreground.xml"
+        "merged": "C:\\Users\\user\\.gradle\\daemon\\8.13\\com.apexdash.app-debug-42:\\mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "C:\\Users\\user\\.gradle\\daemon\\8.13\\com.apexdash.app-main-44:\\mipmap-anydpi-v26\\ic_launcher_round.xml"
     },
     {
-        "merged": "com.apexdash.app-debug-42:/mipmap-anydpi-v26_ic_launcher.xml.flat",
-        "source": "com.apexdash.app-main-44:/mipmap-anydpi-v26/ic_launcher.xml"
+        "merged": "C:\\Users\\user\\.gradle\\daemon\\8.13\\com.apexdash.app-debug-42:\\drawable_ic_launcher_foreground.xml.flat",
+        "source": "C:\\Users\\user\\.gradle\\daemon\\8.13\\com.apexdash.app-main-44:\\drawable\\ic_launcher_foreground.xml"
     },
     {
-        "merged": "com.apexdash.app-debug-42:/mipmap-anydpi-v26_ic_launcher_round.xml.flat",
-        "source": "com.apexdash.app-main-44:/mipmap-anydpi-v26/ic_launcher_round.xml"
+        "merged": "C:\\Users\\user\\.gradle\\daemon\\8.13\\com.apexdash.app-debug-42:\\drawable-nodpi_bg.webp.flat",
+        "source": "C:\\Users\\user\\.gradle\\daemon\\8.13\\com.apexdash.app-main-44:\\drawable-nodpi\\bg.webp"
+    },
+    {
+        "merged": "C:\\Users\\user\\.gradle\\daemon\\8.13\\com.apexdash.app-debug-42:\\drawable-nodpi_fg.webp.flat",
+        "source": "C:\\Users\\user\\.gradle\\daemon\\8.13\\com.apexdash.app-main-44:\\drawable-nodpi\\fg.webp"
+    },
+    {
+        "merged": "C:\\Users\\user\\.gradle\\daemon\\8.13\\com.apexdash.app-debug-42:\\raw_bgm_2.mp3.flat",
+        "source": "C:\\Users\\user\\.gradle\\daemon\\8.13\\com.apexdash.app-main-44:\\raw\\bgm_2.mp3"
+    },
+    {
+        "merged": "C:\\Users\\user\\.gradle\\daemon\\8.13\\com.apexdash.app-debug-42:\\font_top_show.otf.flat",
+        "source": "C:\\Users\\user\\.gradle\\daemon\\8.13\\com.apexdash.app-main-44:\\font\\top_show.otf"
+    },
+    {
+        "merged": "C:\\Users\\user\\.gradle\\daemon\\8.13\\com.apexdash.app-debug-42:\\drawable-nodpi_app_logo.png.flat",
+        "source": "C:\\Users\\user\\.gradle\\daemon\\8.13\\com.apexdash.app-main-44:\\drawable-nodpi\\app_logo.png"
+    },
+    {
+        "merged": "C:\\Users\\user\\.gradle\\daemon\\8.13\\com.apexdash.app-debug-42:\\raw_bgm_1.mp3.flat",
+        "source": "C:\\Users\\user\\.gradle\\daemon\\8.13\\com.apexdash.app-main-44:\\raw\\bgm_1.mp3"
+    },
+    {
+        "merged": "com.apexdash.app-debug-42:/raw_intro.mp4.flat",
+        "source": "com.apexdash.app-main-44:/raw/intro.mp4"
+    },
+    {
+        "merged": "C:\\Users\\user\\.gradle\\daemon\\8.13\\com.apexdash.app-debug-42:\\raw_intro.mp4.flat",
+        "source": "C:\\Users\\user\\.gradle\\daemon\\8.13\\com.apexdash.app-main-44:\\raw\\intro.mp4"
+    },
+    {
+        "merged": "C:\\Users\\user\\.gradle\\daemon\\8.13\\com.apexdash.app-debug-42:\\mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "C:\\Users\\user\\.gradle\\daemon\\8.13\\com.apexdash.app-main-44:\\mipmap-anydpi-v26\\ic_launcher.xml"
+    },
+    {
+        "merged": "C:\\Users\\user\\.gradle\\daemon\\8.13\\com.apexdash.app-debug-42:\\xml_file_paths.xml.flat",
+        "source": "C:\\Users\\user\\.gradle\\daemon\\8.13\\com.apexdash.app-main-44:\\xml\\file_paths.xml"
     }
 ]

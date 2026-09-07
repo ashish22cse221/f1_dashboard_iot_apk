@@ -1,6 +1,6 @@
 <lint-module
     format="1"
-    dir="C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app"
+    dir="C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app"
     name=":app"
     type="APP"
     maven="ApexDash:app:unspecified"

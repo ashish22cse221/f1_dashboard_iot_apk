@@ -1,4 +1,4 @@
-C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:12: Warning: Attribute usesPermissionFlags is only used in API level 31 and higher (current min is 26) [UnusedAttribute]
+C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:12: Warning: Attribute usesPermissionFlags is only used in API level 31 and higher (current min is 26) [UnusedAttribute]
         android:usesPermissionFlags="neverForLocation" />
         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -19,7 +19,7 @@ C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\
    can be unused too, such as the new <tag> element in layouts introduced in
    API 21.
 
-C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\gradle\wrapper\gradle-wrapper.properties:3: Warning: A newer version of Gradle than 8.13 is available: 8.14.5 [AndroidGradlePluginVersion]
+C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\gradle\wrapper\gradle-wrapper.properties:3: Warning: A newer version of Gradle than 8.13 is available: 8.14.5 [AndroidGradlePluginVersion]
 distributionUrl=https\://services.gradle.org/distributions/gradle-8.13-bin.zip
                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -30,16 +30,16 @@ distributionUrl=https\://services.gradle.org/distributions/gradle-8.13-bin.zip
    with an older version. However, you may simply not be aware that a more
    recent version is available, and that is what this lint check helps find.
 
-C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\build.gradle.kts:39: Warning: A newer version of androidx.compose:compose-bom than 2026.02.01 is available: 2026.06.01 [GradleDependency]
+C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\build.gradle.kts:39: Warning: A newer version of androidx.compose:compose-bom than 2026.02.01 is available: 2026.08.00 [GradleDependency]
     implementation(platform("androidx.compose:compose-bom:2026.02.01"))
                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\build.gradle.kts:40: Warning: A newer version of androidx.activity:activity-compose than 1.9.0 is available: 1.13.0 [GradleDependency]
+C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\build.gradle.kts:40: Warning: A newer version of androidx.activity:activity-compose than 1.9.0 is available: 1.13.0 [GradleDependency]
     implementation("androidx.activity:activity-compose:1.9.0")
                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\build.gradle.kts:45: Warning: A newer version of androidx.lifecycle:lifecycle-viewmodel-compose than 2.9.4 is available: 2.11.0 [GradleDependency]
+C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\build.gradle.kts:45: Warning: A newer version of androidx.lifecycle:lifecycle-viewmodel-compose than 2.9.4 is available: 2.11.0 [GradleDependency]
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.9.4")
                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\build.gradle.kts:46: Warning: A newer version of androidx.lifecycle:lifecycle-runtime-compose than 2.9.4 is available: 2.11.0 [GradleDependency]
+C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\build.gradle.kts:46: Warning: A newer version of androidx.lifecycle:lifecycle-runtime-compose than 2.9.4 is available: 2.11.0 [GradleDependency]
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.9.4")
                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -50,7 +50,7 @@ C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\build.gra
    However, you may simply not be aware that a more recent version is
    available, and that is what this lint check helps find.
 
-C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:28: Warning: Fixed screen orientations will be ignored in most cases, starting from Android 16. Android is moving toward a model where apps are expected to adapt to various orientations, display sizes, and aspect ratios. [DiscouragedApi]
+C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:28: Warning: Fixed screen orientations will be ignored in most cases, starting from Android 16. Android is moving toward a model where apps are expected to adapt to various orientations, display sizes, and aspect ratios. [DiscouragedApi]
             android:screenOrientation="unspecified">
             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -58,7 +58,7 @@ C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\
    Discouraged APIs are allowed and are not deprecated, but they may be unfit
    for common use (e.g. due to slow performance or subtle behavior).
 
-C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\res\mipmap-anydpi-v26: Warning: This folder configuration (v26) is unnecessary; minSdkVersion is 26. Merge all the resources in this folder into mipmap-anydpi. [ObsoleteSdkInt]
+C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\res\mipmap-anydpi-v26: Warning: This folder configuration (v26) is unnecessary; minSdkVersion is 26. Merge all the resources in this folder into mipmap-anydpi. [ObsoleteSdkInt]
 
    Explanation for issues of type "ObsoleteSdkInt":
    This check flags version checks that are not necessary, because the
@@ -69,7 +69,10 @@ C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\
    where the version qualifier is less than or equal to the minSdkVersion,
    where the contents should be merged into the best folder.
 
-C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\res\values\strings.xml:3: Warning: The resource R.string.app_name appears to be unused [UnusedResources]
+C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\res\drawable\ic_launcher_foreground.xml:2: Warning: The resource R.drawable.ic_launcher_foreground appears to be unused [UnusedResources]
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+^
+C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\res\values\strings.xml:3: Warning: The resource R.string.app_name appears to be unused [UnusedResources]
     <string name="app_name">Apex Dash</string>
             ~~~~~~~~~~~~~~~
 
@@ -106,10 +109,10 @@ C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\
    </lint>
    ```
 
-C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\res\mipmap-anydpi-v26\ic_launcher.xml:2: Warning: The application adaptive icon is missing a monochrome tag [MonochromeLauncherIcon]
+C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\res\mipmap-anydpi-v26\ic_launcher.xml:2: Warning: The application adaptive icon is missing a monochrome tag [MonochromeLauncherIcon]
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
 ^
-C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\res\mipmap-anydpi-v26\ic_launcher_round.xml:2: Warning: The application adaptive roundIcon is missing a monochrome tag [MonochromeLauncherIcon]
+C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\res\mipmap-anydpi-v26\ic_launcher_round.xml:2: Warning: The application adaptive roundIcon is missing a monochrome tag [MonochromeLauncherIcon]
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
 ^
 
@@ -125,12 +128,21 @@ C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\
    application iconwill not show if your monochrome attribute is not also
    specified in android:roundIcon.
 
-C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\java\com\apexdash\app\ApexViewModel.kt:31: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\java\com\apexdash\app\ApexViewModel.kt:38: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
         settings.edit().putInt("refresh_minutes", minutes).apply()
         ~~~~~~~~~~~~~~~
-C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\java\com\apexdash\app\data\JolpicaRepository.kt:90: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\java\com\apexdash\app\ApexViewModel.kt:43: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+        settings.edit().putBoolean("sound_enabled", enabled).apply()
+        ~~~~~~~~~~~~~~~
+C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\java\com\apexdash\app\media\IntroVideoOverlay.kt:48: Warning: Use the KTX extension function String.toUri instead? [UseKtx]
+                        Uri.parse("android.resource://${context.packageName}/${R.raw.intro}")
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\java\com\apexdash\app\data\JolpicaRepository.kt:122: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
             preferences.edit().putString(cacheKey, raw).apply()
             ~~~~~~~~~~~~~~~~~~
+C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\java\com\apexdash\app\export\StoryExporter.kt:44: Warning: Use the KTX function createBitmap instead? [UseKtx]
+        val bitmap = Bitmap.createBitmap(WIDTH, HEIGHT, Bitmap.Config.ARGB_8888)
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
    Explanation for issues of type "UseKtx":
    The Android KTX libraries decorates the Android platform SDK as well as
@@ -188,4 +200,4 @@ C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\
    </lint>
    ```
 
-0 errors, 13 warnings
+0 errors, 17 warnings

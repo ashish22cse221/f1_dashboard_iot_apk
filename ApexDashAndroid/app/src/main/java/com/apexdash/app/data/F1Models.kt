@@ -37,6 +37,22 @@ data class WinnerInfo(
     val number: String = "—",
 )
 
+data class PodiumFinish(
+    val position: String,
+    val driver: String,
+    val code: String,
+    val team: String,
+    val time: String,
+    val points: String,
+)
+
+data class RacePodium(
+    val round: String,
+    val raceName: String,
+    val date: String,
+    val finishers: List<PodiumFinish>,
+)
+
 data class QualifyingResult(
     val position: String,
     val code: String,
@@ -51,10 +67,11 @@ data class DashboardState(
     val drivers: List<DriverStanding> = emptyList(),
     val constructors: List<ConstructorStanding> = emptyList(),
     val winner: WinnerInfo = WinnerInfo(),
+    val podium: List<PodiumFinish> = emptyList(),
+    val podiumHistory: List<RacePodium> = emptyList(),
     val qualifying: List<QualifyingResult> = emptyList(),
     val isLoading: Boolean = true,
     val isCached: Boolean = false,
     val error: String? = null,
     val lastUpdatedMillis: Long = 0,
 )
-

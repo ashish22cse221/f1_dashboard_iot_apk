@@ -33,6 +33,13 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    override fun onStop() {
+        super.onStop()
+        if (!isChangingConfigurations) {
+            viewModel.prepareIntroForNextLaunch()
+        }
+    }
+
     private fun connectApexDash() {
         if (viewModel.ble.hasPermissions()) {
             viewModel.ble.startScan()
@@ -49,4 +56,3 @@ class MainActivity : ComponentActivity() {
         permissionLauncher.launch(permissions)
     }
 }
-

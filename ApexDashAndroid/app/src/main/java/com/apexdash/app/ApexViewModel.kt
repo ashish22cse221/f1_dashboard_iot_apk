@@ -21,6 +21,11 @@ class ApexViewModel(application: Application) : AndroidViewModel(application) {
     private val _refreshMinutes =
         MutableStateFlow(settings.getInt("refresh_minutes", 15))
     val refreshMinutes: StateFlow<Int> = _refreshMinutes.asStateFlow()
+    private val _soundEnabled =
+        MutableStateFlow(settings.getBoolean("sound_enabled", true))
+    val soundEnabled: StateFlow<Boolean> = _soundEnabled.asStateFlow()
+    private val _introPending = MutableStateFlow(true)
+    val introPending: StateFlow<Boolean> = _introPending.asStateFlow()
 
     init {
         repository.refresh()
@@ -31,6 +36,19 @@ class ApexViewModel(application: Application) : AndroidViewModel(application) {
     fun setRefreshMinutes(minutes: Int) {
         _refreshMinutes.value = minutes
         settings.edit().putInt("refresh_minutes", minutes).apply()
+    }
+
+    fun setSoundEnabled(enabled: Boolean) {
+        _soundEnabled.value = enabled
+        settings.edit().putBoolean("sound_enabled", enabled).apply()
+    }
+
+    fun finishIntro() {
+        _introPending.value = false
+    }
+
+    fun prepareIntroForNextLaunch() {
+        _introPending.value = true
     }
 
     fun sendPageToDash(page: String): Boolean {
@@ -115,7 +133,7 @@ class ApexViewModel(application: Application) : AndroidViewModel(application) {
                 .put("r", jsonRows)
                 .toString()
             if (payload.toByteArray().size > 175 && payloadRows.isNotEmpty()) {
-                payloadRows.removeLast()
+                payloadRows.removeAt(payloadRows.lastIndex)
             } else break
         } while (true)
 

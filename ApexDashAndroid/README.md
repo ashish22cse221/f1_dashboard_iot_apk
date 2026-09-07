@@ -7,7 +7,12 @@ Native Android controller and F1 companion for the `apexdash` ESP32 OLED.
 - Responsive Jetpack Compose UI for phones and tablets
 - Animated landing dashboard inspired by the supplied racing UI references
 - Jolpica next race, calendar, driver standings, constructor standings,
-  latest winner, and qualifying data
+  latest podium, winner, and qualifying data
+- 1080 × 1920 Instagram Story podium export with share-sheet support
+- Current-season podium history with per-race story exports
+- Full-screen launch video on every fresh app launch
+- Two-track background soundtrack at 30% volume with a persistent mute setting
+- Cinematic race and standings artwork using the bundled `bg` and `fg` images
 - Saved JSON cache for startup without internet
 - Configurable 5/15/30/60-minute foreground refresh interval
 - BLE scan and connection to the device named `apexdash`

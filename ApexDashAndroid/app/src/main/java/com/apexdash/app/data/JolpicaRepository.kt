@@ -14,10 +14,16 @@ class JolpicaRepository(context: Context) {
     private val preferences =
         context.getSharedPreferences("jolpica_cache", Context.MODE_PRIVATE)
     private val executor = Executors.newSingleThreadExecutor()
-    private val _state = MutableStateFlow(loadCache())
+    private val _state = MutableStateFlow(DashboardState())
     val state: StateFlow<DashboardState> = _state.asStateFlow()
 
     private val base = "https://api.jolpi.ca/ergast/f1"
+
+    init {
+        executor.execute {
+            _state.value = loadCache()
+        }
+    }
 
     fun refresh(onComplete: (() -> Unit)? = null) {
         if (_state.value.isLoading && _state.value.lastUpdatedMillis > 0) return
@@ -29,30 +35,49 @@ class JolpicaRepository(context: Context) {
             var drivers = _state.value.drivers
             var constructors = _state.value.constructors
             var winner = _state.value.winner
+            var podium = _state.value.podium
+            var podiumHistory = _state.value.podiumHistory
             var qualifying = _state.value.qualifying
 
-            fetch("$base/current/next.json", "next")?.let {
-                next = parseRaces(it).firstOrNull() ?: next
+            fetch("$base/current/next.json", "next", ::parseRaces)?.let {
+                next = it.firstOrNull() ?: next
                 successfulRequests++
             }
-            fetch("$base/current.json", "calendar")?.let {
-                calendar = parseRaces(it)
+            fetch("$base/current.json", "calendar", ::parseRaces)?.let {
+                calendar = it
                 successfulRequests++
             }
-            fetch("$base/current/driverstandings.json?limit=10", "drivers")?.let {
-                drivers = parseDrivers(it)
+            fetch("$base/current/driverstandings.json?limit=10", "drivers", ::parseDrivers)?.let {
+                drivers = it
                 successfulRequests++
             }
-            fetch("$base/current/constructorstandings.json?limit=10", "constructors")?.let {
-                constructors = parseConstructors(it)
+            fetch(
+                "$base/current/constructorstandings.json?limit=10",
+                "constructors",
+                ::parseConstructors
+            )?.let {
+                constructors = it
                 successfulRequests++
             }
-            fetch("$base/current/last/results/1.json", "winner")?.let {
-                winner = parseWinner(it)
+            fetch("$base/current/last/results.json?limit=3", "winner", ::parseRaceResult)?.let {
+                winner = it.first
+                podium = it.second
                 successfulRequests++
             }
-            fetch("$base/current/last/qualifying.json?limit=5", "qualifying")?.let {
-                qualifying = parseQualifying(it)
+            fetch(
+                "$base/current/results.json?limit=2000",
+                "podium_history",
+                ::parsePodiumHistory
+            )?.let {
+                podiumHistory = it
+                successfulRequests++
+            }
+            fetch(
+                "$base/current/last/qualifying.json?limit=5",
+                "qualifying",
+                ::parseQualifying
+            )?.let {
+                qualifying = it
                 successfulRequests++
             }
 
@@ -63,9 +88,11 @@ class JolpicaRepository(context: Context) {
                 drivers = drivers,
                 constructors = constructors,
                 winner = winner,
+                podium = podium,
+                podiumHistory = podiumHistory,
                 qualifying = qualifying,
                 isLoading = false,
-                isCached = successfulRequests < 6 && hasData,
+                isCached = successfulRequests < 7 && hasData,
                 error = if (successfulRequests == 0) {
                     "Could not reach Jolpica. Showing the last saved data."
                 } else null,
@@ -77,7 +104,11 @@ class JolpicaRepository(context: Context) {
         }
     }
 
-    private fun fetch(url: String, cacheKey: String): JSONObject? = runCatching {
+    private fun <T> fetch(
+        url: String,
+        cacheKey: String,
+        parser: (JSONObject) -> T
+    ): T? = runCatching {
         val connection = URL(url).openConnection() as HttpURLConnection
         connection.connectTimeout = 10_000
         connection.readTimeout = 12_000
@@ -87,8 +118,9 @@ class JolpicaRepository(context: Context) {
         try {
             if (connection.responseCode !in 200..299) return@runCatching null
             val raw = connection.inputStream.bufferedReader().use { it.readText() }
+            val parsed = parser(JSONObject(raw))
             preferences.edit().putString(cacheKey, raw).apply()
-            JSONObject(raw)
+            parsed
         } finally {
             connection.disconnect()
         }
@@ -98,12 +130,18 @@ class JolpicaRepository(context: Context) {
         fun cached(key: String) =
             preferences.getString(key, null)?.let { runCatching { JSONObject(it) }.getOrNull() }
 
-        val calendar = cached("calendar")?.let(::parseRaces).orEmpty()
-        val drivers = cached("drivers")?.let(::parseDrivers).orEmpty()
-        val constructors = cached("constructors")?.let(::parseConstructors).orEmpty()
-        val qualifying = cached("qualifying")?.let(::parseQualifying).orEmpty()
-        val winner = cached("winner")?.let(::parseWinner) ?: WinnerInfo()
-        val next = cached("next")?.let(::parseRaces)?.firstOrNull() ?: RaceInfo()
+        fun <T> parseCached(key: String, parser: (JSONObject) -> T): T? =
+            cached(key)?.let { runCatching { parser(it) }.getOrNull() }
+
+        val calendar = parseCached("calendar", ::parseRaces).orEmpty()
+        val drivers = parseCached("drivers", ::parseDrivers).orEmpty()
+        val constructors = parseCached("constructors", ::parseConstructors).orEmpty()
+        val qualifying = parseCached("qualifying", ::parseQualifying).orEmpty()
+        val raceResult = parseCached("winner", ::parseRaceResult)
+        val winner = raceResult?.first ?: WinnerInfo()
+        val podium = raceResult?.second.orEmpty()
+        val podiumHistory = parseCached("podium_history", ::parsePodiumHistory).orEmpty()
+        val next = parseCached("next", ::parseRaces)?.firstOrNull() ?: RaceInfo()
         val hasCache = calendar.isNotEmpty() || drivers.isNotEmpty()
         return DashboardState(
             nextRace = next,
@@ -111,6 +149,8 @@ class JolpicaRepository(context: Context) {
             drivers = drivers,
             constructors = constructors,
             winner = winner,
+            podium = podium,
+            podiumHistory = podiumHistory,
             qualifying = qualifying,
             isLoading = !hasCache,
             isCached = hasCache,
@@ -194,18 +234,69 @@ class JolpicaRepository(context: Context) {
         }
     }
 
-    private fun parseWinner(root: JSONObject): WinnerInfo {
-        val race = root.races().optJSONObject(0) ?: return WinnerInfo()
-        val result = race.optJSONArray("Results")?.optJSONObject(0) ?: return WinnerInfo()
+    private fun parseRaceResult(root: JSONObject): Pair<WinnerInfo, List<PodiumFinish>> {
+        val race = root.races().optJSONObject(0) ?: return WinnerInfo() to emptyList()
+        val results = race.optJSONArray("Results") ?: return WinnerInfo() to emptyList()
+        val result = results.optJSONObject(0) ?: return WinnerInfo() to emptyList()
         val driver = result.optJSONObject("Driver") ?: JSONObject()
         val team = result.optJSONObject("Constructor") ?: JSONObject()
-        return WinnerInfo(
+        val winner = WinnerInfo(
             raceName = race.optString("raceName"),
             driver = "${driver.optString("givenName")} ${driver.optString("familyName")}".trim(),
             code = driver.optString("code"),
             team = team.optString("name"),
             date = race.optString("date"),
             number = result.optString("number"),
+        )
+        val podium = buildList {
+            for (index in 0 until minOf(3, results.length())) {
+                val item = results.optJSONObject(index) ?: continue
+                add(parsePodiumFinish(item, index))
+            }
+        }
+        return winner to podium
+    }
+
+    private fun parsePodiumHistory(root: JSONObject): List<RacePodium> {
+        val races = root.races()
+        return buildList {
+            for (raceIndex in races.length() - 1 downTo 0) {
+                val race = races.optJSONObject(raceIndex) ?: continue
+                val results = race.optJSONArray("Results") ?: continue
+                val finishers = buildList {
+                    for (resultIndex in 0 until results.length()) {
+                        val item = results.optJSONObject(resultIndex) ?: continue
+                        val position = item.optString("position").toIntOrNull() ?: continue
+                        if (position in 1..3) add(parsePodiumFinish(item, position - 1))
+                    }
+                }.sortedBy { it.position.toIntOrNull() ?: Int.MAX_VALUE }
+                if (finishers.size == 3) {
+                    add(
+                        RacePodium(
+                            round = race.optString("round"),
+                            raceName = race.optString("raceName", "Grand Prix"),
+                            date = race.optString("date"),
+                            finishers = finishers,
+                        )
+                    )
+                }
+            }
+        }
+    }
+
+    private fun parsePodiumFinish(item: JSONObject, index: Int): PodiumFinish {
+        val driver = item.optJSONObject("Driver") ?: JSONObject()
+        val team = item.optJSONObject("Constructor") ?: JSONObject()
+        val officialTime = item.optJSONObject("Time")?.optString("time").orEmpty()
+        return PodiumFinish(
+            position = item.optString("position", (index + 1).toString()),
+            driver = "${driver.optString("givenName")} ${driver.optString("familyName")}".trim(),
+            code = driver.optString("code").ifBlank {
+                driver.optString("familyName").take(3).uppercase()
+            },
+            team = team.optString("name", "—"),
+            time = officialTime.ifBlank { item.optString("status", "Classified") },
+            points = item.optString("points", "0"),
         )
     }
 
@@ -232,4 +323,3 @@ class JolpicaRepository(context: Context) {
         }
     }
 }
-

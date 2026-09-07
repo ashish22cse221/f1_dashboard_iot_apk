@@ -11,7 +11,7 @@
             replacement="8.14.5"
             priority="0"/>
         <location
-            file="$HOME/Documents/Codex/2026-07-06/i/outputs/ApexDashAndroid/gradle/wrapper/gradle-wrapper.properties"
+            file="$HOME/Desktop/ASHISH/F1SmartDashboard/ApexDashAndroid/gradle/wrapper/gradle-wrapper.properties"
             line="3"
             column="17"
             startOffset="81"
@@ -23,12 +23,12 @@
     <incident
         id="GradleDependency"
         severity="warning"
-        message="A newer version of androidx.compose:compose-bom than 2026.02.01 is available: 2026.06.01">
+        message="A newer version of androidx.compose:compose-bom than 2026.02.01 is available: 2026.08.00">
         <fix-replace
-            description="Change to 2026.06.01"
+            description="Change to 2026.08.00"
             family="Update versions"
             oldString="2026.02.01"
-            replacement="2026.06.01"
+            replacement="2026.08.00"
             priority="0"/>
         <location
             file="${:app*projectDir}/build.gradle.kts"
@@ -137,7 +137,7 @@
             startOffset="39"
             endLine="5"
             endColumn="17"
-            endOffset="266"/>
+            endOffset="252"/>
     </incident>
 
     <incident
@@ -151,7 +151,7 @@
             startOffset="39"
             endLine="5"
             endColumn="17"
-            endOffset="266"/>
+            endOffset="252"/>
     </incident>
 
     <incident
@@ -174,8 +174,8 @@
                 priority="0">
                 <range
                     file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/apexdash/app/ApexViewModel.kt"
-                    startOffset="1029"
-                    endOffset="1034"/>
+                    startOffset="1380"
+                    endOffset="1385"/>
             </fix-replace>
             <fix-replace
                 description="Replace with  {"
@@ -186,8 +186,8 @@
                 priority="0">
                 <range
                     file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/apexdash/app/ApexViewModel.kt"
-                    startOffset="1034"
-                    endOffset="1035"/>
+                    startOffset="1385"
+                    endOffset="1386"/>
             </fix-replace>
             <fix-replace
                 description="Delete &quot;.&quot;"
@@ -198,8 +198,8 @@
                 priority="0">
                 <range
                     file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/apexdash/app/ApexViewModel.kt"
-                    startOffset="1035"
-                    endOffset="1036"/>
+                    startOffset="1386"
+                    endOffset="1387"/>
             </fix-replace>
             <fix-replace
                 description="Replace with }"
@@ -210,18 +210,117 @@
                 priority="0">
                 <range
                     file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/apexdash/app/ApexViewModel.kt"
-                    startOffset="1070"
-                    endOffset="1078"/>
+                    startOffset="1421"
+                    endOffset="1429"/>
             </fix-replace>
         </fix-composite>
         <location
             file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/apexdash/app/ApexViewModel.kt"
-            line="31"
+            line="38"
             column="9"
-            startOffset="1020"
-            endLine="31"
+            startOffset="1371"
+            endLine="38"
             endColumn="24"
-            endOffset="1035"/>
+            endOffset="1386"/>
+    </incident>
+
+    <incident
+        id="UseKtx"
+        severity="warning"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?">
+        <fix-composite
+            description="Replace with the edit extension function"
+            family="Replace with the edit extension function"
+            robot="true"
+            independent="true">
+            <fix-replace
+                description="Replace with edit"
+                robot="true"
+                independent="true"
+                oldString="edit("
+                replacement="edit"
+                reformat="value"
+                imports="androidx.core.content.edit"
+                priority="0">
+                <range
+                    file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/apexdash/app/ApexViewModel.kt"
+                    startOffset="1536"
+                    endOffset="1541"/>
+            </fix-replace>
+            <fix-replace
+                description="Replace with  {"
+                robot="true"
+                independent="true"
+                oldString=")"
+                replacement=" {"
+                priority="0">
+                <range
+                    file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/apexdash/app/ApexViewModel.kt"
+                    startOffset="1541"
+                    endOffset="1542"/>
+            </fix-replace>
+            <fix-replace
+                description="Delete &quot;.&quot;"
+                robot="true"
+                independent="true"
+                oldString="."
+                replacement=""
+                priority="0">
+                <range
+                    file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/apexdash/app/ApexViewModel.kt"
+                    startOffset="1542"
+                    endOffset="1543"/>
+            </fix-replace>
+            <fix-replace
+                description="Replace with }"
+                robot="true"
+                independent="true"
+                oldString=".apply()"
+                replacement="}"
+                priority="0">
+                <range
+                    file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/apexdash/app/ApexViewModel.kt"
+                    startOffset="1579"
+                    endOffset="1587"/>
+            </fix-replace>
+        </fix-composite>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/apexdash/app/ApexViewModel.kt"
+            line="43"
+            column="9"
+            startOffset="1527"
+            endLine="43"
+            endColumn="24"
+            endOffset="1542"/>
+    </incident>
+
+    <incident
+        id="UseKtx"
+        severity="warning"
+        message="Use the KTX extension function `String.toUri` instead?">
+        <fix-replace
+            description="Replace with the toUri extension function"
+            family="Replace with the toUri extension function"
+            robot="true"
+            independent="true"
+            oldString="Uri.parse(&quot;android.resource://${context.packageName}/${R.raw.intro}&quot;)"
+            replacement="&quot;android.resource://${context.packageName}/${R.raw.intro}&quot;.toUri()"
+            reformat="value"
+            imports="androidx.core.net.toUri"
+            priority="0">
+            <range
+                file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/apexdash/app/media/IntroVideoOverlay.kt"
+                startOffset="1734"
+                endOffset="1803"/>
+        </fix-replace>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/apexdash/app/media/IntroVideoOverlay.kt"
+            line="48"
+            column="25"
+            startOffset="1734"
+            endLine="48"
+            endColumn="94"
+            endOffset="1803"/>
     </incident>
 
     <incident
@@ -244,8 +343,8 @@
                 priority="0">
                 <range
                     file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/apexdash/app/data/JolpicaRepository.kt"
-                    startOffset="3796"
-                    endOffset="3801"/>
+                    startOffset="4621"
+                    endOffset="4626"/>
             </fix-replace>
             <fix-replace
                 description="Replace with  {"
@@ -256,8 +355,8 @@
                 priority="0">
                 <range
                     file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/apexdash/app/data/JolpicaRepository.kt"
-                    startOffset="3801"
-                    endOffset="3802"/>
+                    startOffset="4626"
+                    endOffset="4627"/>
             </fix-replace>
             <fix-replace
                 description="Delete &quot;.&quot;"
@@ -268,8 +367,8 @@
                 priority="0">
                 <range
                     file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/apexdash/app/data/JolpicaRepository.kt"
-                    startOffset="3802"
-                    endOffset="3803"/>
+                    startOffset="4627"
+                    endOffset="4628"/>
             </fix-replace>
             <fix-replace
                 description="Replace with }"
@@ -280,18 +379,47 @@
                 priority="0">
                 <range
                     file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/apexdash/app/data/JolpicaRepository.kt"
-                    startOffset="3827"
-                    endOffset="3835"/>
+                    startOffset="4652"
+                    endOffset="4660"/>
             </fix-replace>
         </fix-composite>
         <location
             file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/apexdash/app/data/JolpicaRepository.kt"
-            line="90"
+            line="122"
             column="13"
-            startOffset="3784"
-            endLine="90"
+            startOffset="4609"
+            endLine="122"
             endColumn="31"
-            endOffset="3802"/>
+            endOffset="4627"/>
+    </incident>
+
+    <incident
+        id="UseKtx"
+        severity="warning"
+        message="Use the KTX function `createBitmap` instead?">
+        <fix-replace
+            description="Replace with the createBitmap function"
+            family="Replace with the createBitmap function"
+            robot="true"
+            independent="true"
+            oldString="Bitmap.createBitmap(WIDTH, HEIGHT, Bitmap.Config.ARGB_8888)"
+            replacement="createBitmap(WIDTH, HEIGHT)"
+            reformat="value"
+            imports="androidx.core.graphics.createBitmap"
+            priority="0">
+            <range
+                file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/apexdash/app/export/StoryExporter.kt"
+                startOffset="1438"
+                endOffset="1497"/>
+        </fix-replace>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/apexdash/app/export/StoryExporter.kt"
+            line="44"
+            column="22"
+            startOffset="1438"
+            endLine="44"
+            endColumn="81"
+            endOffset="1497"/>
     </incident>
 
 </incidents>

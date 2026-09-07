@@ -20,6 +20,7 @@ import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -45,6 +46,9 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.VolumeOff
+import androidx.compose.material.icons.automirrored.rounded.VolumeUp
+import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.rounded.Bluetooth
 import androidx.compose.material.icons.rounded.CalendarMonth
 import androidx.compose.material.icons.rounded.ChevronRight
@@ -52,11 +56,12 @@ import androidx.compose.material.icons.rounded.EmojiEvents
 import androidx.compose.material.icons.rounded.Flag
 import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.Leaderboard
+import androidx.compose.material.icons.rounded.Language
 import androidx.compose.material.icons.rounded.Memory
 import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Settings
-import androidx.compose.material.icons.rounded.Speed
+import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material.icons.rounded.Timer
 import androidx.compose.material.icons.rounded.Wifi
 import androidx.compose.material3.Button
@@ -72,10 +77,13 @@ import androidx.compose.material3.NavigationRail
 import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -93,13 +101,18 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.apexdash.app.ApexViewModel
 import com.apexdash.app.ble.ApexBleState
 import com.apexdash.app.ble.BlePhase
@@ -108,8 +121,13 @@ import com.apexdash.app.data.DashboardState
 import com.apexdash.app.data.DriverStanding
 import com.apexdash.app.data.QualifyingResult
 import com.apexdash.app.data.RaceInfo
+import com.apexdash.app.data.RacePodium
+import com.apexdash.app.export.StoryExporter
+import com.apexdash.app.media.AppAudioController
+import com.apexdash.app.media.IntroVideoOverlay
 import com.apexdash.app.ui.theme.ApexBlack
 import com.apexdash.app.ui.theme.ApexCyan
+import com.apexdash.app.ui.theme.ApexFontFamily
 import com.apexdash.app.ui.theme.ApexMuted
 import com.apexdash.app.ui.theme.ApexPanel
 import com.apexdash.app.ui.theme.ApexPanelHigh
@@ -140,6 +158,7 @@ private enum class DataPage(
     DRIVERS("Driver standings", "Championship order", "driver_standings", Icons.Rounded.Person),
     TEAMS("Constructor standings", "Team championship", "constructor_standings", Icons.Rounded.Leaderboard),
     WINNER("Latest winner", "Previous race result", "latest_winner", Icons.Rounded.EmojiEvents),
+    PODIUMS("Podium history", "Every race top three", "previous_podium", Icons.Rounded.EmojiEvents),
     CALENDAR("Race calendar", "Full season", "race_calendar", Icons.Rounded.Flag),
     QUALIFYING("Qualifying", "Latest grid result", "qualifying_result", Icons.Rounded.Timer),
 }
@@ -152,8 +171,37 @@ fun ApexDashApp(
     val data by viewModel.data.collectAsStateWithLifecycle()
     val ble by viewModel.bleState.collectAsStateWithLifecycle()
     val refreshMinutes by viewModel.refreshMinutes.collectAsStateWithLifecycle()
+    val soundEnabled by viewModel.soundEnabled.collectAsStateWithLifecycle()
+    val introPending by viewModel.introPending.collectAsStateWithLifecycle()
     var section by rememberSaveable { mutableStateOf(MainSection.HOME) }
     val context = LocalContext.current
+    val lifecycleOwner = LocalLifecycleOwner.current
+    val audioController = remember {
+        AppAudioController(context.applicationContext)
+    }
+
+    DisposableEffect(lifecycleOwner, audioController) {
+        val observer = LifecycleEventObserver { _, event ->
+            when (event) {
+                Lifecycle.Event.ON_START -> audioController.setForeground(true)
+                Lifecycle.Event.ON_STOP -> audioController.setForeground(false)
+                else -> Unit
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        audioController.setForeground(
+            lifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)
+        )
+        onDispose {
+            lifecycleOwner.lifecycle.removeObserver(observer)
+            audioController.release()
+        }
+    }
+
+    LaunchedEffect(soundEnabled, introPending) {
+        audioController.setSoundEnabled(soundEnabled)
+        audioController.setIntroPlaying(introPending)
+    }
 
     LaunchedEffect(refreshMinutes) {
         while (true) {
@@ -262,6 +310,16 @@ fun ApexDashApp(
                         )
                         MainSection.GARAGE -> GarageScreen(
                             ble = ble,
+                            canExportStory = data.podium.size >= 3,
+                            exportStory = {
+                                StoryExporter.export(context, data).onFailure { error ->
+                                    Toast.makeText(
+                                        context,
+                                        error.message ?: "Could not export story",
+                                        Toast.LENGTH_LONG
+                                    ).show()
+                                }
+                            },
                             requestBluetooth = requestBluetooth,
                             disconnect = viewModel.ble::disconnect,
                             sendToDash = viewModel::sendPageToDash
@@ -269,11 +327,19 @@ fun ApexDashApp(
                         MainSection.SETTINGS -> SettingsScreen(
                             refreshMinutes = refreshMinutes,
                             setRefreshMinutes = viewModel::setRefreshMinutes,
+                            soundEnabled = soundEnabled,
+                            setSoundEnabled = viewModel::setSoundEnabled,
                             isCached = data.isCached
                         )
                     }
                 }
             }
+        }
+        if (introPending) {
+            IntroVideoOverlay(
+                soundEnabled = soundEnabled,
+                onFinished = viewModel::finishIntro
+            )
         }
     }
 }
@@ -292,15 +358,13 @@ private fun ApexHeader(
             .padding(horizontal = 18.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Box(
+        Image(
+            painter = painterResource(com.apexdash.app.R.drawable.app_logo),
+            contentDescription = "Apex Dash",
             Modifier
                 .size(34.dp)
                 .clip(RoundedCornerShape(9.dp))
-                .background(ApexRed),
-            contentAlignment = Alignment.Center
-        ) {
-            Icon(Icons.Rounded.Speed, null, tint = Color.White)
-        }
+        )
         Spacer(Modifier.width(10.dp))
         Column {
             Text(
@@ -400,7 +464,14 @@ private fun RacingHero(race: RaceInfo, modifier: Modifier, onExplore: () -> Unit
         ),
         label = "motion"
     )
-    val countdown = remember(race.date, race.timeUtc) { countdown(race) }
+    var clockTick by remember(race.date, race.timeUtc) { mutableLongStateOf(0L) }
+    LaunchedEffect(race.date, race.timeUtc) {
+        while (true) {
+            clockTick = System.currentTimeMillis()
+            delay(60_000L)
+        }
+    }
+    val countdown = remember(race.date, race.timeUtc, clockTick) { countdown(race) }
 
     Box(
         modifier
@@ -414,6 +485,21 @@ private fun RacingHero(race: RaceInfo, modifier: Modifier, onExplore: () -> Unit
             )
             .clickable(onClick = onExplore)
     ) {
+        Image(
+            painter = painterResource(com.apexdash.app.R.drawable.bg),
+            contentDescription = null,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier.fillMaxSize().graphicsLayer(alpha = .64f)
+        )
+        Box(
+            Modifier
+                .fillMaxSize()
+                .background(
+                    Brush.horizontalGradient(
+                        listOf(Color.Black.copy(.72f), ApexRed.copy(.22f), Color.Black.copy(.3f))
+                    )
+                )
+        )
         Canvas(Modifier.fillMaxSize()) {
             val track = Path().apply {
                 moveTo(-40f, size.height * .77f)
@@ -494,7 +580,7 @@ private fun CountdownBlock(value: String, label: String) {
             .padding(horizontal = 12.dp, vertical = 8.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Text(value, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Black, fontSize = 23.sp)
+        Text(value, fontFamily = ApexFontFamily, fontWeight = FontWeight.Black, fontSize = 23.sp)
         Text(label, style = MaterialTheme.typography.labelLarge, fontSize = 8.sp, color = ApexMuted)
     }
 }
@@ -614,7 +700,15 @@ private fun DataScreen(
     sendToDash: (String) -> Unit
 ) {
     var selected by rememberSaveable { mutableStateOf(DataPage.NEXT) }
-    Column(Modifier.fillMaxSize()) {
+    Box(Modifier.fillMaxSize()) {
+        Image(
+            painter = painterResource(com.apexdash.app.R.drawable.fg),
+            contentDescription = null,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier.fillMaxSize().graphicsLayer(alpha = .13f)
+        )
+        Box(Modifier.fillMaxSize().background(Color.Black.copy(.6f)))
+        Column(Modifier.fillMaxSize()) {
         LazyRow(
             contentPadding = PaddingValues(horizontal = 18.dp, vertical = 14.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -638,20 +732,24 @@ private fun DataScreen(
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 item {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Column(Modifier.weight(1f)) {
+                    Column {
+                        Column {
                             Text(page.title.uppercase(), style = MaterialTheme.typography.headlineLarge)
                             Text(page.subtitle, color = ApexMuted)
                         }
-                        Button(
-                            onClick = { sendToDash(page.command) },
-                            colors = ButtonDefaults.buttonColors(
-                                containerColor = if (ble.phase == BlePhase.READY) ApexRed else ApexPanelHigh
-                            )
-                        ) {
-                            Icon(Icons.Rounded.Memory, null, Modifier.size(17.dp))
-                            Spacer(Modifier.width(7.dp))
-                            Text("SHOW ON OLED")
+                        Spacer(Modifier.height(12.dp))
+                        Row {
+                            Button(
+                                onClick = { sendToDash(page.command) },
+                                modifier = Modifier.fillMaxWidth(),
+                                colors = ButtonDefaults.buttonColors(
+                                    containerColor = if (ble.phase == BlePhase.READY) ApexRed else ApexPanelHigh
+                                )
+                            ) {
+                                Icon(Icons.Rounded.Memory, null, Modifier.size(17.dp))
+                                Spacer(Modifier.width(7.dp))
+                                Text("SHOW ON OLED")
+                            }
                         }
                     }
                 }
@@ -660,6 +758,9 @@ private fun DataScreen(
                     DataPage.DRIVERS -> items(data.drivers) { DriverRow(it) }
                     DataPage.TEAMS -> items(data.constructors) { ConstructorRow(it) }
                     DataPage.WINNER -> item { WinnerDetail(data) }
+                    DataPage.PODIUMS -> items(data.podiumHistory) {
+                        PodiumHistoryCard(it)
+                    }
                     DataPage.CALENDAR -> items(data.calendar) { CalendarRow(it) }
                     DataPage.QUALIFYING -> items(data.qualifying) { QualifyingRow(it) }
                 }
@@ -672,6 +773,7 @@ private fun DataScreen(
                 }
             }
         }
+    }
     }
 }
 
@@ -720,7 +822,7 @@ private fun DriverRow(driver: DriverStanding) {
             Text("${driver.code} · ${driver.team}", color = ApexMuted, fontSize = 12.sp)
         }
         Column(horizontalAlignment = Alignment.End) {
-            Text(driver.points, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Black, fontSize = 19.sp)
+            Text(driver.points, fontFamily = ApexFontFamily, fontWeight = FontWeight.Black, fontSize = 19.sp)
             Text("POINTS", style = MaterialTheme.typography.labelLarge, color = ApexCyan, fontSize = 8.sp)
         }
     }
@@ -748,7 +850,7 @@ private fun CalendarRow(race: RaceInfo) {
             Text(race.name.uppercase(), fontWeight = FontWeight.Bold)
             Text("${race.locality}, ${race.country}", color = ApexMuted)
         }
-        Text(formatDate(race.date), fontFamily = FontFamily.Monospace, fontSize = 12.sp)
+        Text(formatDate(race.date), fontFamily = ApexFontFamily, fontSize = 12.sp)
     }
 }
 
@@ -761,7 +863,7 @@ private fun QualifyingRow(result: QualifyingResult) {
             Text("${result.code} · ${result.driver}", fontWeight = FontWeight.Bold)
             Text(result.team, color = ApexMuted)
         }
-        Text(result.time, fontFamily = FontFamily.Monospace, color = ApexCyan)
+        Text(result.time, fontFamily = ApexFontFamily, color = ApexCyan)
     }
 }
 
@@ -789,17 +891,94 @@ private fun WinnerDetail(data: DashboardState) {
         }
         Spacer(Modifier.height(18.dp))
         Text("WINNER · ${formatDate(data.winner.date)}", style = MaterialTheme.typography.labelLarge)
+        if (data.podium.isNotEmpty()) {
+            Spacer(Modifier.height(20.dp))
+            HorizontalDivider(color = Color.White.copy(.1f))
+            Spacer(Modifier.height(12.dp))
+            data.podium.take(3).forEach { finish ->
+                Row(
+                    Modifier.fillMaxWidth().padding(vertical = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    PositionHex(finish.position, finish.position == "1")
+                    Spacer(Modifier.width(12.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text("${finish.code} · ${finish.driver}", fontWeight = FontWeight.Bold)
+                        Text(finish.team, color = ApexMuted, fontSize = 12.sp)
+                    }
+                    Column(horizontalAlignment = Alignment.End) {
+                        Text(finish.time, color = ApexCyan, fontFamily = ApexFontFamily)
+                        Text("${finish.points} PTS", color = ApexMuted, fontSize = 11.sp)
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun PodiumHistoryCard(race: RacePodium) {
+    Box(
+        Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(18.dp))
+            .border(1.dp, Color.White.copy(.1f), RoundedCornerShape(18.dp))
+    ) {
+        Image(
+            painter = painterResource(com.apexdash.app.R.drawable.bg),
+            contentDescription = null,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier.fillMaxSize().graphicsLayer(alpha = .27f)
+        )
+        Box(
+            Modifier
+                .fillMaxSize()
+                .background(
+                    Brush.horizontalGradient(
+                        listOf(Color.Black.copy(.92f), Color.Black.copy(.68f), ApexRed.copy(.18f))
+                    )
+                )
+        )
+        Column(Modifier.fillMaxWidth().padding(18.dp)) {
+            Column {
+                Text("ROUND ${race.round} · ${formatDate(race.date)}", color = ApexRedBright, style = MaterialTheme.typography.labelLarge)
+                Text(race.raceName.uppercase(), style = MaterialTheme.typography.headlineMedium)
+            }
+            Spacer(Modifier.height(12.dp))
+            race.finishers.forEach { finish ->
+                Row(
+                    Modifier
+                        .fillMaxWidth()
+                        .padding(vertical = 7.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    PositionHex(finish.position, finish.position == "1")
+                    Spacer(Modifier.width(12.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text("${finish.code} · ${finish.driver}", fontWeight = FontWeight.Bold)
+                        Text(finish.team, color = ApexMuted, fontSize = 12.sp)
+                    }
+                    Column(horizontalAlignment = Alignment.End) {
+                        Text(finish.time, color = ApexCyan, fontFamily = ApexFontFamily)
+                        Text("${finish.points} PTS", color = ApexMuted, fontSize = 11.sp)
+                    }
+                }
+            }
+        }
     }
 }
 
 @Composable
 private fun GarageScreen(
     ble: ApexBleState,
+    canExportStory: Boolean,
+    exportStory: () -> Unit,
     requestBluetooth: () -> Unit,
     disconnect: () -> Unit,
     sendToDash: (String) -> Boolean
 ) {
     val context = LocalContext.current
+    val uriHandler = LocalUriHandler.current
     LazyColumn(
         Modifier.fillMaxSize(),
         contentPadding = PaddingValues(18.dp),
@@ -846,6 +1025,66 @@ private fun GarageScreen(
                 }
             }
         }
+        item {
+            Column(
+                Modifier
+                    .fillMaxWidth()
+                    .background(
+                        Brush.horizontalGradient(
+                            listOf(Color(0xFF360604), ApexPanelHigh, ApexPanel)
+                        ),
+                        RoundedCornerShape(18.dp)
+                    )
+                    .border(1.dp, ApexRed.copy(.45f), RoundedCornerShape(18.dp))
+                    .padding(18.dp)
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(Icons.Rounded.Share, null, tint = ApexRedBright)
+                    Spacer(Modifier.width(10.dp))
+                    Column {
+                        Text("STORY STUDIO", color = ApexRedBright, style = MaterialTheme.typography.labelLarge)
+                        Text("LATEST PODIUM", style = MaterialTheme.typography.headlineMedium)
+                    }
+                }
+                Spacer(Modifier.height(10.dp))
+                Text(
+                    "Create a 1080 × 1920 race result image ready for Instagram.",
+                    color = ApexMuted
+                )
+                Spacer(Modifier.height(14.dp))
+                Button(
+                    onClick = exportStory,
+                    enabled = canExportStory,
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = ButtonDefaults.buttonColors(containerColor = ApexRed)
+                ) {
+                    Icon(Icons.Rounded.Share, null, Modifier.size(18.dp))
+                    Spacer(Modifier.width(8.dp))
+                    Text("EXPORT PODIUM STORY")
+                }
+            }
+        }
+        item { SectionTitle("APEX ECOSYSTEM", "EXPLORE MORE") }
+        item {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                GarageLinkCard(
+                    icon = Icons.Rounded.Language,
+                    title = "OFFICIAL WEBSITE",
+                    subtitle = "apexdashf1.netlify.app",
+                    onClick = { uriHandler.openUri("https://apexdashf1.netlify.app/") }
+                )
+                GarageLinkCard(
+                    icon = Icons.AutoMirrored.Rounded.OpenInNew,
+                    title = "NEED AN F1 COMPANION?",
+                    subtitle = "View the F1 Dashboard IoT project",
+                    onClick = {
+                        uriHandler.openUri(
+                            "https://github.com/ashish22cse221/f1_dashboard_iot_apk"
+                        )
+                    }
+                )
+            }
+        }
         item { SectionTitle("SCREEN SELECTOR", "PUSH A PAGE TO THE OLED") }
         item {
             Column(verticalArrangement = Arrangement.spacedBy(9.dp)) {
@@ -887,9 +1126,43 @@ private fun GarageScreen(
 }
 
 @Composable
+private fun GarageLinkCard(
+    icon: ImageVector,
+    title: String,
+    subtitle: String,
+    onClick: () -> Unit
+) {
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .apexPanel()
+            .clickable(onClick = onClick)
+            .padding(16.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Box(
+            Modifier
+                .size(44.dp)
+                .background(ApexRed.copy(.16f), RoundedCornerShape(12.dp)),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(icon, null, tint = ApexRedBright)
+        }
+        Spacer(Modifier.width(13.dp))
+        Column(Modifier.weight(1f)) {
+            Text(title, fontWeight = FontWeight.Bold)
+            Text(subtitle, color = ApexMuted, fontSize = 12.sp)
+        }
+        Icon(Icons.AutoMirrored.Rounded.OpenInNew, "Open link", tint = ApexCyan)
+    }
+}
+
+@Composable
 private fun SettingsScreen(
     refreshMinutes: Int,
     setRefreshMinutes: (Int) -> Unit,
+    soundEnabled: Boolean,
+    setSoundEnabled: (Boolean) -> Unit,
     isCached: Boolean
 ) {
     LazyColumn(
@@ -900,6 +1173,28 @@ private fun SettingsScreen(
         item {
             Text("SYSTEM CONFIGURATION", style = MaterialTheme.typography.labelLarge, color = ApexRedBright)
             Text("APEX SETTINGS", style = MaterialTheme.typography.headlineLarge)
+        }
+        item {
+            Row(
+                Modifier.fillMaxWidth().apexPanel().padding(18.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Icon(
+                    if (soundEnabled) Icons.AutoMirrored.Rounded.VolumeUp else Icons.AutoMirrored.Rounded.VolumeOff,
+                    null,
+                    tint = if (soundEnabled) ApexCyan else ApexMuted
+                )
+                Spacer(Modifier.width(13.dp))
+                Column(Modifier.weight(1f)) {
+                    Text("APP SOUND", fontWeight = FontWeight.Bold)
+                    Text(
+                        if (soundEnabled) "Music and intro audio · 30%" else "Music and intro audio muted",
+                        color = ApexMuted,
+                        fontSize = 12.sp
+                    )
+                }
+                Switch(checked = soundEnabled, onCheckedChange = setSoundEnabled)
+            }
         }
         item {
             Column(Modifier.fillMaxWidth().apexPanel().padding(18.dp)) {
@@ -963,7 +1258,7 @@ private fun Metric(value: String, label: String, modifier: Modifier = Modifier) 
             .background(Color.Black.copy(.36f), RoundedCornerShape(10.dp))
             .padding(12.dp)
     ) {
-        Text(value, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Black, fontSize = 19.sp)
+        Text(value, fontFamily = ApexFontFamily, fontWeight = FontWeight.Black, fontSize = 19.sp)
         Text(label, style = MaterialTheme.typography.labelLarge, color = ApexMuted, fontSize = 8.sp)
     }
 }
@@ -979,7 +1274,7 @@ private fun PositionHex(value: String, first: Boolean) {
             .background(if (first) ApexRed else ApexPanelHigh, RoundedCornerShape(9.dp)),
         contentAlignment = Alignment.Center
     ) {
-        Text(value, fontWeight = FontWeight.Black, fontFamily = FontFamily.Monospace)
+        Text(value, fontWeight = FontWeight.Black, fontFamily = ApexFontFamily)
     }
 }
 
@@ -1038,7 +1333,7 @@ private fun SignalRow(icon: ImageVector, label: String, value: String, active: B
         Icon(icon, null, tint = if (active) ApexCyan else ApexMuted)
         Spacer(Modifier.width(12.dp))
         Text(label, style = MaterialTheme.typography.labelLarge, modifier = Modifier.weight(1f))
-        Text(value, color = if (active) ApexCyan else ApexMuted, fontFamily = FontFamily.Monospace)
+        Text(value, color = if (active) ApexCyan else ApexMuted, fontFamily = ApexFontFamily)
     }
 }
 

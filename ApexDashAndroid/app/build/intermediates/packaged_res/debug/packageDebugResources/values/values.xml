@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="launcher_background">#E10600</color>
+    <color name="launcher_background">#050505</color>
     <string name="app_name">Apex Dash</string>
     <style name="Theme.ApexDash" parent="android:style/Theme.Material.NoActionBar">
         <item name="android:fontFamily">sans</item>

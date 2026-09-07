@@ -1,9 +1,20 @@
 -- Merging decision tree log ---
+provider#androidx.core.content.FileProvider
+INJECTED from C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:34:9-42:20
+	android:grantUriPermissions
+		ADDED from C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:38:13-47
+	android:authorities
+		INJECTED from C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml
+		ADDED from C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:36:13-64
+	android:exported
+		ADDED from C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:37:13-37
+	android:name
+		ADDED from C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:35:13-62
 manifest
-ADDED from C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:2:1-35:12
-INJECTED from C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:2:1-35:12
-INJECTED from C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:2:1-35:12
-INJECTED from C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:2:1-35:12
+ADDED from C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:2:1-44:12
+INJECTED from C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:2:1-44:12
+INJECTED from C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:2:1-44:12
+INJECTED from C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:2:1-44:12
 MERGED from [androidx.compose.material3:material3-android:1.4.0] C:\Users\user\.gradle\caches\8.13\transforms\69d850b54f00e58db466392e623fc0b8\transformed\material3\AndroidManifest.xml:17:1-22:12
 MERGED from [androidx.compose.material:material-android:1.10.4] C:\Users\user\.gradle\caches\8.13\transforms\ab46172d2a37b462b64c6ae579accb7b\transformed\material\AndroidManifest.xml:2:1-7:12
 MERGED from [androidx.compose.animation:animation-core-android:1.10.4] C:\Users\user\.gradle\caches\8.13\transforms\b2c2f61378145e75e18a9fbc91e59092\transformed\animation-core\AndroidManifest.xml:2:1-7:12
@@ -68,58 +79,58 @@ MERGED from [androidx.localbroadcastmanager:localbroadcastmanager:1.0.0] C:\User
 MERGED from [androidx.print:print:1.0.0] C:\Users\user\.gradle\caches\8.13\transforms\d20efaef2b33717529336ba81bfec6c7\transformed\print-1.0.0\AndroidManifest.xml:17:1-22:12
 MERGED from [androidx.core:core-viewtree:1.0.0] C:\Users\user\.gradle\caches\8.13\transforms\a2c78f0ca5868535092340bc7fa4b2d9\transformed\core-viewtree-1.0.0\AndroidManifest.xml:2:1-7:12
 	package
-		INJECTED from C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml
+		INJECTED from C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml
 	android:versionName
-		INJECTED from C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml
+		INJECTED from C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml
 	android:versionCode
-		INJECTED from C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml
+		INJECTED from C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml
 	xmlns:android
-		ADDED from C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:2:11-69
+		ADDED from C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:2:11-69
 uses-permission#android.permission.INTERNET
-ADDED from C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:3:5-67
+ADDED from C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:3:5-67
 	android:name
-		ADDED from C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:3:22-64
+		ADDED from C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:3:22-64
 uses-permission#android.permission.ACCESS_NETWORK_STATE
-ADDED from C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:4:5-79
+ADDED from C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:4:5-79
 	android:name
-		ADDED from C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:4:22-76
+		ADDED from C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:4:22-76
 uses-permission#android.permission.BLUETOOTH
-ADDED from C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:5:5-6:38
+ADDED from C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:5:5-6:38
 	android:maxSdkVersion
-		ADDED from C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:6:9-35
+		ADDED from C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:6:9-35
 	android:name
-		ADDED from C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:5:22-65
+		ADDED from C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:5:22-65
 uses-permission#android.permission.BLUETOOTH_ADMIN
-ADDED from C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:7:5-8:38
+ADDED from C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:7:5-8:38
 	android:maxSdkVersion
-		ADDED from C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:8:9-35
+		ADDED from C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:8:9-35
 	android:name
-		ADDED from C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:7:22-71
+		ADDED from C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:7:22-71
 uses-permission#android.permission.ACCESS_FINE_LOCATION
-ADDED from C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:9:5-10:38
+ADDED from C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:9:5-10:38
 	android:maxSdkVersion
-		ADDED from C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:10:9-35
+		ADDED from C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:10:9-35
 	android:name
-		ADDED from C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:9:22-76
+		ADDED from C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:9:22-76
 uses-permission#android.permission.BLUETOOTH_SCAN
-ADDED from C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:11:5-12:58
+ADDED from C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:11:5-12:58
 	android:usesPermissionFlags
-		ADDED from C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:12:9-55
+		ADDED from C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:12:9-55
 	android:name
-		ADDED from C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:11:22-70
+		ADDED from C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:11:22-70
 uses-permission#android.permission.BLUETOOTH_CONNECT
-ADDED from C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:13:5-76
+ADDED from C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:13:5-76
 	android:name
-		ADDED from C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:13:22-73
+		ADDED from C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:13:22-73
 uses-feature#android.hardware.bluetooth_le
-ADDED from C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:15:5-91
+ADDED from C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:15:5-91
 	android:required
-		ADDED from C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:15:64-88
+		ADDED from C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:15:64-88
 	android:name
-		ADDED from C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:15:19-63
+		ADDED from C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:15:19-63
 application
-ADDED from C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:17:5-34:19
-INJECTED from C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:17:5-34:19
+ADDED from C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:17:5-43:19
+INJECTED from C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:17:5-43:19
 MERGED from [androidx.compose.ui:ui-tooling-android:1.10.4] C:\Users\user\.gradle\caches\8.13\transforms\bcc622870e7721179b2af49c0a2fb69f\transformed\ui-tooling\AndroidManifest.xml:22:5-26:19
 MERGED from [androidx.compose.ui:ui-tooling-android:1.10.4] C:\Users\user\.gradle\caches\8.13\transforms\bcc622870e7721179b2af49c0a2fb69f\transformed\ui-tooling\AndroidManifest.xml:22:5-26:19
 MERGED from [androidx.window:window:1.5.0] C:\Users\user\.gradle\caches\8.13\transforms\303eb2d27bfe045bb1c68a0c9d74fef5\transformed\window-1.5.0\AndroidManifest.xml:22:5-29:19
@@ -137,45 +148,51 @@ MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\us
 MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\user\.gradle\caches\8.13\transforms\be5108ef94a9208cfe607e690eb14032\transformed\startup-runtime-1.1.1\AndroidManifest.xml:25:5-31:19
 MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\user\.gradle\caches\8.13\transforms\be5108ef94a9208cfe607e690eb14032\transformed\startup-runtime-1.1.1\AndroidManifest.xml:25:5-31:19
 	android:extractNativeLibs
-		INJECTED from C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml
+		INJECTED from C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml
 	android:appComponentFactory
 		ADDED from [androidx.core:core:1.16.0] C:\Users\user\.gradle\caches\8.13\transforms\cded4ede19b8009042138167aa17d019\transformed\core-1.16.0\AndroidManifest.xml:28:18-86
 	android:supportsRtl
-		ADDED from C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:22:9-35
+		ADDED from C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:22:9-35
 	android:label
-		ADDED from C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:20:9-34
+		ADDED from C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:20:9-34
 	android:roundIcon
-		ADDED from C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:21:9-54
+		ADDED from C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:21:9-54
 	android:icon
-		ADDED from C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:19:9-43
+		ADDED from C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:19:9-43
 	android:allowBackup
-		ADDED from C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:18:9-35
+		ADDED from C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:18:9-35
 	android:theme
-		ADDED from C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:23:9-46
+		ADDED from C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:23:9-46
 	android:usesCleartextTraffic
-		ADDED from C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:24:9-45
+		ADDED from C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:24:9-45
 activity#com.apexdash.app.MainActivity
-ADDED from C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:25:9-33:20
+ADDED from C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:25:9-33:20
 	android:screenOrientation
-		ADDED from C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:28:13-52
+		ADDED from C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:28:13-52
 	android:exported
-		ADDED from C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:27:13-36
+		ADDED from C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:27:13-36
 	android:name
-		ADDED from C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:26:13-41
+		ADDED from C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:26:13-41
 intent-filter#action:name:android.intent.action.MAIN+category:name:android.intent.category.LAUNCHER
-ADDED from C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:29:13-32:29
+ADDED from C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:29:13-32:29
 action#android.intent.action.MAIN
-ADDED from C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:30:17-69
+ADDED from C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:30:17-69
 	android:name
-		ADDED from C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:30:25-66
+		ADDED from C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:30:25-66
 category#android.intent.category.LAUNCHER
-ADDED from C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:31:17-77
+ADDED from C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:31:17-77
 	android:name
-		ADDED from C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:31:27-74
+		ADDED from C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:31:27-74
+meta-data#android.support.FILE_PROVIDER_PATHS
+ADDED from C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:39:13-41:54
+	android:resource
+		ADDED from C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:41:17-51
+	android:name
+		ADDED from C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:40:17-67
 uses-sdk
-INJECTED from C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml reason: use-sdk injection requested
-INJECTED from C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml
-INJECTED from C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml
+INJECTED from C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml reason: use-sdk injection requested
+INJECTED from C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml
+INJECTED from C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml
 MERGED from [androidx.compose.material3:material3-android:1.4.0] C:\Users\user\.gradle\caches\8.13\transforms\69d850b54f00e58db466392e623fc0b8\transformed\material3\AndroidManifest.xml:20:5-44
 MERGED from [androidx.compose.material3:material3-android:1.4.0] C:\Users\user\.gradle\caches\8.13\transforms\69d850b54f00e58db466392e623fc0b8\transformed\material3\AndroidManifest.xml:20:5-44
 MERGED from [androidx.compose.material:material-android:1.10.4] C:\Users\user\.gradle\caches\8.13\transforms\ab46172d2a37b462b64c6ae579accb7b\transformed\material\AndroidManifest.xml:5:5-44
@@ -303,9 +320,9 @@ MERGED from [androidx.print:print:1.0.0] C:\Users\user\.gradle\caches\8.13\trans
 MERGED from [androidx.core:core-viewtree:1.0.0] C:\Users\user\.gradle\caches\8.13\transforms\a2c78f0ca5868535092340bc7fa4b2d9\transformed\core-viewtree-1.0.0\AndroidManifest.xml:5:5-44
 MERGED from [androidx.core:core-viewtree:1.0.0] C:\Users\user\.gradle\caches\8.13\transforms\a2c78f0ca5868535092340bc7fa4b2d9\transformed\core-viewtree-1.0.0\AndroidManifest.xml:5:5-44
 	android:targetSdkVersion
-		INJECTED from C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml
+		INJECTED from C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml
 	android:minSdkVersion
-		INJECTED from C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml
+		INJECTED from C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml
 activity#androidx.compose.ui.tooling.PreviewActivity
 ADDED from [androidx.compose.ui:ui-tooling-android:1.10.4] C:\Users\user\.gradle\caches\8.13\transforms\bcc622870e7721179b2af49c0a2fb69f\transformed\ui-tooling\AndroidManifest.xml:23:9-25:39
 	android:exported

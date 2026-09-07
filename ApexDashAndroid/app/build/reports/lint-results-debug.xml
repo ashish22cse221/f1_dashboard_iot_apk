@@ -12,7 +12,7 @@
         errorLine1="        android:usesPermissionFlags=&quot;neverForLocation&quot; />"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml"
+            file="C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml"
             line="12"
             column="9"/>
     </issue>
@@ -28,7 +28,7 @@
         errorLine1="distributionUrl=https\://services.gradle.org/distributions/gradle-8.13-bin.zip"
         errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\gradle\wrapper\gradle-wrapper.properties"
+            file="C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\gradle\wrapper\gradle-wrapper.properties"
             line="3"
             column="17"/>
     </issue>
@@ -36,7 +36,7 @@
     <issue
         id="GradleDependency"
         severity="Warning"
-        message="A newer version of androidx.compose:compose-bom than 2026.02.01 is available: 2026.06.01"
+        message="A newer version of androidx.compose:compose-bom than 2026.02.01 is available: 2026.08.00"
         category="Correctness"
         priority="4"
         summary="Obsolete Gradle Dependency"
@@ -44,7 +44,7 @@
         errorLine1="    implementation(platform(&quot;androidx.compose:compose-bom:2026.02.01&quot;))"
         errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\build.gradle.kts"
+            file="C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\build.gradle.kts"
             line="39"
             column="20"/>
     </issue>
@@ -60,7 +60,7 @@
         errorLine1="    implementation(&quot;androidx.activity:activity-compose:1.9.0&quot;)"
         errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\build.gradle.kts"
+            file="C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\build.gradle.kts"
             line="40"
             column="20"/>
     </issue>
@@ -76,7 +76,7 @@
         errorLine1="    implementation(&quot;androidx.lifecycle:lifecycle-viewmodel-compose:2.9.4&quot;)"
         errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\build.gradle.kts"
+            file="C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\build.gradle.kts"
             line="45"
             column="20"/>
     </issue>
@@ -92,7 +92,7 @@
         errorLine1="    implementation(&quot;androidx.lifecycle:lifecycle-runtime-compose:2.9.4&quot;)"
         errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\build.gradle.kts"
+            file="C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\build.gradle.kts"
             line="46"
             column="20"/>
     </issue>
@@ -108,7 +108,7 @@
         errorLine1="            android:screenOrientation=&quot;unspecified&quot;>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml"
+            file="C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml"
             line="28"
             column="13"/>
     </issue>
@@ -122,7 +122,23 @@
         summary="Obsolete SDK_INT Version Check"
         explanation="This check flags version checks that are not necessary, because the `minSdkVersion` (or surrounding known API level) is already at least as high as the version checked for.&#xA;&#xA;Similarly, it also looks for resources in `-vNN` folders, such as `values-v14` where the version qualifier is less than or equal to the `minSdkVersion`, where the contents should be merged into the best folder.">
         <location
-            file="C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\res\mipmap-anydpi-v26"/>
+            file="C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\res\mipmap-anydpi-v26"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        severity="Warning"
+        message="The resource `R.drawable.ic_launcher_foreground` appears to be unused"
+        category="Performance"
+        priority="3"
+        summary="Unused resources"
+        explanation="Unused resources make applications larger and slow down builds.&#xA;&#xA;&#xA;The unused resource check can ignore tests. If you want to include resources that are only referenced from tests, consider packaging them in a test source set instead.&#xA;&#xA;You can include test sources in the unused resource check by setting the system property lint.unused-resources.include-tests =true, and to exclude them (usually for performance reasons), use lint.unused-resources.exclude-tests =true.&#xA;,"
+        errorLine1="&lt;vector xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;"
+        errorLine2="^">
+        <location
+            file="C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\res\drawable\ic_launcher_foreground.xml"
+            line="2"
+            column="1"/>
     </issue>
 
     <issue
@@ -136,7 +152,7 @@
         errorLine1="    &lt;string name=&quot;app_name&quot;>Apex Dash&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~">
         <location
-            file="C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\res\values\strings.xml"
+            file="C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\res\values\strings.xml"
             line="3"
             column="13"/>
     </issue>
@@ -152,7 +168,7 @@
         errorLine1="&lt;adaptive-icon xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;>"
         errorLine2="^">
         <location
-            file="C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\res\mipmap-anydpi-v26\ic_launcher.xml"
+            file="C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\res\mipmap-anydpi-v26\ic_launcher.xml"
             line="2"
             column="1"/>
     </issue>
@@ -168,7 +184,7 @@
         errorLine1="&lt;adaptive-icon xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;>"
         errorLine2="^">
         <location
-            file="C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\res\mipmap-anydpi-v26\ic_launcher_round.xml"
+            file="C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\res\mipmap-anydpi-v26\ic_launcher_round.xml"
             line="2"
             column="1"/>
     </issue>
@@ -184,9 +200,41 @@
         errorLine1="        settings.edit().putInt(&quot;refresh_minutes&quot;, minutes).apply()"
         errorLine2="        ~~~~~~~~~~~~~~~">
         <location
-            file="C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\java\com\apexdash\app\ApexViewModel.kt"
-            line="31"
+            file="C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\java\com\apexdash\app\ApexViewModel.kt"
+            line="38"
             column="9"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        severity="Warning"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        category="Productivity"
+        priority="6"
+        summary="Use KTX extension function"
+        explanation="The Android KTX libraries decorates the Android platform SDK as well as various libraries with more convenient extension functions available from Kotlin, allowing you to use default parameters, named parameters, and more."
+        errorLine1="        settings.edit().putBoolean(&quot;sound_enabled&quot;, enabled).apply()"
+        errorLine2="        ~~~~~~~~~~~~~~~">
+        <location
+            file="C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\java\com\apexdash\app\ApexViewModel.kt"
+            line="43"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        severity="Warning"
+        message="Use the KTX extension function `String.toUri` instead?"
+        category="Productivity"
+        priority="6"
+        summary="Use KTX extension function"
+        explanation="The Android KTX libraries decorates the Android platform SDK as well as various libraries with more convenient extension functions available from Kotlin, allowing you to use default parameters, named parameters, and more."
+        errorLine1="                        Uri.parse(&quot;android.resource://${context.packageName}/${R.raw.intro}&quot;)"
+        errorLine2="                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\java\com\apexdash\app\media\IntroVideoOverlay.kt"
+            line="48"
+            column="25"/>
     </issue>
 
     <issue
@@ -200,9 +248,25 @@
         errorLine1="            preferences.edit().putString(cacheKey, raw).apply()"
         errorLine2="            ~~~~~~~~~~~~~~~~~~">
         <location
-            file="C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\java\com\apexdash\app\data\JolpicaRepository.kt"
-            line="90"
+            file="C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\java\com\apexdash\app\data\JolpicaRepository.kt"
+            line="122"
             column="13"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        severity="Warning"
+        message="Use the KTX function `createBitmap` instead?"
+        category="Productivity"
+        priority="6"
+        summary="Use KTX extension function"
+        explanation="The Android KTX libraries decorates the Android platform SDK as well as various libraries with more convenient extension functions available from Kotlin, allowing you to use default parameters, named parameters, and more."
+        errorLine1="        val bitmap = Bitmap.createBitmap(WIDTH, HEIGHT, Bitmap.Config.ARGB_8888)"
+        errorLine2="                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\java\com\apexdash\app\export\StoryExporter.kt"
+            line="44"
+            column="22"/>
     </issue>
 
 </issues>

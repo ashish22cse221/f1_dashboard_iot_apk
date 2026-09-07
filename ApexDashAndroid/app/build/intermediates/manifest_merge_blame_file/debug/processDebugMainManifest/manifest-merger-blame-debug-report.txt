@@ -9,45 +9,45 @@
 9        android:targetSdkVersion="36" />
 10
 11    <uses-permission android:name="android.permission.INTERNET" />
-11-->C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:3:5-67
-11-->C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:3:22-64
+11-->C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:3:5-67
+11-->C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:3:22-64
 12    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-12-->C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:4:5-79
-12-->C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:4:22-76
+12-->C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:4:5-79
+12-->C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:4:22-76
 13    <uses-permission
-13-->C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:5:5-6:38
+13-->C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:5:5-6:38
 14        android:name="android.permission.BLUETOOTH"
-14-->C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:5:22-65
+14-->C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:5:22-65
 15        android:maxSdkVersion="30" />
-15-->C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:6:9-35
+15-->C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:6:9-35
 16    <uses-permission
-16-->C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:7:5-8:38
+16-->C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:7:5-8:38
 17        android:name="android.permission.BLUETOOTH_ADMIN"
-17-->C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:7:22-71
+17-->C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:7:22-71
 18        android:maxSdkVersion="30" />
-18-->C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:8:9-35
+18-->C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:8:9-35
 19    <uses-permission
-19-->C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:9:5-10:38
+19-->C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:9:5-10:38
 20        android:name="android.permission.ACCESS_FINE_LOCATION"
-20-->C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:9:22-76
+20-->C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:9:22-76
 21        android:maxSdkVersion="30" />
-21-->C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:10:9-35
+21-->C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:10:9-35
 22    <uses-permission
-22-->C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:11:5-12:58
+22-->C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:11:5-12:58
 23        android:name="android.permission.BLUETOOTH_SCAN"
-23-->C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:11:22-70
+23-->C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:11:22-70
 24        android:usesPermissionFlags="neverForLocation" />
-24-->C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:12:9-55
+24-->C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:12:9-55
 25    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
-25-->C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:13:5-76
-25-->C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:13:22-73
+25-->C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:13:5-76
+25-->C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:13:22-73
 26
 27    <uses-feature
-27-->C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:15:5-91
+27-->C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:15:5-91
 28        android:name="android.hardware.bluetooth_le"
-28-->C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:15:19-63
+28-->C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:15:19-63
 29        android:required="false" />
-29-->C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:15:64-88
+29-->C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:15:64-88
 30
 31    <permission
 31-->[androidx.core:core:1.16.0] C:\Users\user\.gradle\caches\8.13\transforms\cded4ede19b8009042138167aa17d019\transformed\core-1.16.0\AndroidManifest.xml:22:5-24:47
@@ -61,129 +61,147 @@
 35-->[androidx.core:core:1.16.0] C:\Users\user\.gradle\caches\8.13\transforms\cded4ede19b8009042138167aa17d019\transformed\core-1.16.0\AndroidManifest.xml:26:22-94
 36
 37    <application
-37-->C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:17:5-34:19
+37-->C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:17:5-43:19
 38        android:allowBackup="true"
-38-->C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:18:9-35
+38-->C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:18:9-35
 39        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
 39-->[androidx.core:core:1.16.0] C:\Users\user\.gradle\caches\8.13\transforms\cded4ede19b8009042138167aa17d019\transformed\core-1.16.0\AndroidManifest.xml:28:18-86
 40        android:debuggable="true"
 41        android:extractNativeLibs="false"
 42        android:icon="@mipmap/ic_launcher"
-42-->C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:19:9-43
+42-->C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:19:9-43
 43        android:label="Apex Dash"
-43-->C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:20:9-34
+43-->C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:20:9-34
 44        android:roundIcon="@mipmap/ic_launcher_round"
-44-->C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:21:9-54
+44-->C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:21:9-54
 45        android:supportsRtl="true"
-45-->C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:22:9-35
+45-->C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:22:9-35
 46        android:theme="@style/Theme.ApexDash"
-46-->C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:23:9-46
+46-->C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:23:9-46
 47        android:usesCleartextTraffic="false" >
-47-->C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:24:9-45
+47-->C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:24:9-45
 48        <activity
-48-->C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:25:9-33:20
+48-->C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:25:9-33:20
 49            android:name="com.apexdash.app.MainActivity"
-49-->C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:26:13-41
+49-->C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:26:13-41
 50            android:exported="true"
-50-->C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:27:13-36
+50-->C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:27:13-36
 51            android:screenOrientation="unspecified" >
-51-->C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:28:13-52
+51-->C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:28:13-52
 52            <intent-filter>
-52-->C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:29:13-32:29
+52-->C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:29:13-32:29
 53                <action android:name="android.intent.action.MAIN" />
-53-->C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:30:17-69
-53-->C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:30:25-66
+53-->C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:30:17-69
+53-->C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:30:25-66
 54
 55                <category android:name="android.intent.category.LAUNCHER" />
-55-->C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:31:17-77
-55-->C:\Users\user\Documents\Codex\2026-07-06\i\outputs\ApexDashAndroid\app\src\main\AndroidManifest.xml:31:27-74
+55-->C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:31:17-77
+55-->C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:31:27-74
 56            </intent-filter>
 57        </activity>
-58        <activity
-58-->[androidx.compose.ui:ui-tooling-android:1.10.4] C:\Users\user\.gradle\caches\8.13\transforms\bcc622870e7721179b2af49c0a2fb69f\transformed\ui-tooling\AndroidManifest.xml:23:9-25:39
-59            android:name="androidx.compose.ui.tooling.PreviewActivity"
-59-->[androidx.compose.ui:ui-tooling-android:1.10.4] C:\Users\user\.gradle\caches\8.13\transforms\bcc622870e7721179b2af49c0a2fb69f\transformed\ui-tooling\AndroidManifest.xml:24:13-71
-60            android:exported="true" />
-60-->[androidx.compose.ui:ui-tooling-android:1.10.4] C:\Users\user\.gradle\caches\8.13\transforms\bcc622870e7721179b2af49c0a2fb69f\transformed\ui-tooling\AndroidManifest.xml:25:13-36
-61
-62        <uses-library
-62-->[androidx.window:window:1.5.0] C:\Users\user\.gradle\caches\8.13\transforms\303eb2d27bfe045bb1c68a0c9d74fef5\transformed\window-1.5.0\AndroidManifest.xml:23:9-25:40
-63            android:name="androidx.window.extensions"
-63-->[androidx.window:window:1.5.0] C:\Users\user\.gradle\caches\8.13\transforms\303eb2d27bfe045bb1c68a0c9d74fef5\transformed\window-1.5.0\AndroidManifest.xml:24:13-54
-64            android:required="false" />
-64-->[androidx.window:window:1.5.0] C:\Users\user\.gradle\caches\8.13\transforms\303eb2d27bfe045bb1c68a0c9d74fef5\transformed\window-1.5.0\AndroidManifest.xml:25:13-37
-65        <uses-library
-65-->[androidx.window:window:1.5.0] C:\Users\user\.gradle\caches\8.13\transforms\303eb2d27bfe045bb1c68a0c9d74fef5\transformed\window-1.5.0\AndroidManifest.xml:26:9-28:40
-66            android:name="androidx.window.sidecar"
-66-->[androidx.window:window:1.5.0] C:\Users\user\.gradle\caches\8.13\transforms\303eb2d27bfe045bb1c68a0c9d74fef5\transformed\window-1.5.0\AndroidManifest.xml:27:13-51
-67            android:required="false" />
-67-->[androidx.window:window:1.5.0] C:\Users\user\.gradle\caches\8.13\transforms\303eb2d27bfe045bb1c68a0c9d74fef5\transformed\window-1.5.0\AndroidManifest.xml:28:13-37
+58
+59        <provider
+60            android:name="androidx.core.content.FileProvider"
+60-->C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:35:13-62
+61            android:authorities="com.apexdash.app.fileprovider"
+61-->C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:36:13-64
+62            android:exported="false"
+62-->C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:37:13-37
+63            android:grantUriPermissions="true" >
+63-->C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:38:13-47
+64            <meta-data
+64-->C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:39:13-41:54
+65                android:name="android.support.FILE_PROVIDER_PATHS"
+65-->C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:40:17-67
+66                android:resource="@xml/file_paths" />
+66-->C:\Users\user\Desktop\ASHISH\F1SmartDashboard\ApexDashAndroid\app\src\main\AndroidManifest.xml:41:17-51
+67        </provider>
 68
-69        <provider
-69-->[androidx.emoji2:emoji2:1.4.0] C:\Users\user\.gradle\caches\8.13\transforms\9d0f614711e42a641bc8d4342a60e599\transformed\emoji2-1.4.0\AndroidManifest.xml:24:9-32:20
-70            android:name="androidx.startup.InitializationProvider"
-70-->[androidx.emoji2:emoji2:1.4.0] C:\Users\user\.gradle\caches\8.13\transforms\9d0f614711e42a641bc8d4342a60e599\transformed\emoji2-1.4.0\AndroidManifest.xml:25:13-67
-71            android:authorities="com.apexdash.app.androidx-startup"
-71-->[androidx.emoji2:emoji2:1.4.0] C:\Users\user\.gradle\caches\8.13\transforms\9d0f614711e42a641bc8d4342a60e599\transformed\emoji2-1.4.0\AndroidManifest.xml:26:13-68
-72            android:exported="false" >
-72-->[androidx.emoji2:emoji2:1.4.0] C:\Users\user\.gradle\caches\8.13\transforms\9d0f614711e42a641bc8d4342a60e599\transformed\emoji2-1.4.0\AndroidManifest.xml:27:13-37
-73            <meta-data
-73-->[androidx.emoji2:emoji2:1.4.0] C:\Users\user\.gradle\caches\8.13\transforms\9d0f614711e42a641bc8d4342a60e599\transformed\emoji2-1.4.0\AndroidManifest.xml:29:13-31:52
-74                android:name="androidx.emoji2.text.EmojiCompatInitializer"
-74-->[androidx.emoji2:emoji2:1.4.0] C:\Users\user\.gradle\caches\8.13\transforms\9d0f614711e42a641bc8d4342a60e599\transformed\emoji2-1.4.0\AndroidManifest.xml:30:17-75
-75                android:value="androidx.startup" />
-75-->[androidx.emoji2:emoji2:1.4.0] C:\Users\user\.gradle\caches\8.13\transforms\9d0f614711e42a641bc8d4342a60e599\transformed\emoji2-1.4.0\AndroidManifest.xml:31:17-49
-76            <meta-data
-76-->[androidx.lifecycle:lifecycle-process:2.9.4] C:\Users\user\.gradle\caches\8.13\transforms\a2005f2236213720b50646bf7746f925\transformed\lifecycle-process-2.9.4\AndroidManifest.xml:29:13-31:52
-77                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
-77-->[androidx.lifecycle:lifecycle-process:2.9.4] C:\Users\user\.gradle\caches\8.13\transforms\a2005f2236213720b50646bf7746f925\transformed\lifecycle-process-2.9.4\AndroidManifest.xml:30:17-78
-78                android:value="androidx.startup" />
-78-->[androidx.lifecycle:lifecycle-process:2.9.4] C:\Users\user\.gradle\caches\8.13\transforms\a2005f2236213720b50646bf7746f925\transformed\lifecycle-process-2.9.4\AndroidManifest.xml:31:17-49
-79            <meta-data
-79-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\user\.gradle\caches\8.13\transforms\16bc442c163c85743c57551335b3b347\transformed\profileinstaller-1.4.0\AndroidManifest.xml:29:13-31:52
-80                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
-80-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\user\.gradle\caches\8.13\transforms\16bc442c163c85743c57551335b3b347\transformed\profileinstaller-1.4.0\AndroidManifest.xml:30:17-85
-81                android:value="androidx.startup" />
-81-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\user\.gradle\caches\8.13\transforms\16bc442c163c85743c57551335b3b347\transformed\profileinstaller-1.4.0\AndroidManifest.xml:31:17-49
-82        </provider>
-83
-84        <receiver
-84-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\user\.gradle\caches\8.13\transforms\16bc442c163c85743c57551335b3b347\transformed\profileinstaller-1.4.0\AndroidManifest.xml:34:9-52:20
-85            android:name="androidx.profileinstaller.ProfileInstallReceiver"
-85-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\user\.gradle\caches\8.13\transforms\16bc442c163c85743c57551335b3b347\transformed\profileinstaller-1.4.0\AndroidManifest.xml:35:13-76
-86            android:directBootAware="false"
-86-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\user\.gradle\caches\8.13\transforms\16bc442c163c85743c57551335b3b347\transformed\profileinstaller-1.4.0\AndroidManifest.xml:36:13-44
-87            android:enabled="true"
-87-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\user\.gradle\caches\8.13\transforms\16bc442c163c85743c57551335b3b347\transformed\profileinstaller-1.4.0\AndroidManifest.xml:37:13-35
-88            android:exported="true"
-88-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\user\.gradle\caches\8.13\transforms\16bc442c163c85743c57551335b3b347\transformed\profileinstaller-1.4.0\AndroidManifest.xml:38:13-36
-89            android:permission="android.permission.DUMP" >
-89-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\user\.gradle\caches\8.13\transforms\16bc442c163c85743c57551335b3b347\transformed\profileinstaller-1.4.0\AndroidManifest.xml:39:13-57
-90            <intent-filter>
-90-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\user\.gradle\caches\8.13\transforms\16bc442c163c85743c57551335b3b347\transformed\profileinstaller-1.4.0\AndroidManifest.xml:40:13-42:29
-91                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
-91-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\user\.gradle\caches\8.13\transforms\16bc442c163c85743c57551335b3b347\transformed\profileinstaller-1.4.0\AndroidManifest.xml:41:17-91
-91-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\user\.gradle\caches\8.13\transforms\16bc442c163c85743c57551335b3b347\transformed\profileinstaller-1.4.0\AndroidManifest.xml:41:25-88
-92            </intent-filter>
-93            <intent-filter>
-93-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\user\.gradle\caches\8.13\transforms\16bc442c163c85743c57551335b3b347\transformed\profileinstaller-1.4.0\AndroidManifest.xml:43:13-45:29
-94                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
-94-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\user\.gradle\caches\8.13\transforms\16bc442c163c85743c57551335b3b347\transformed\profileinstaller-1.4.0\AndroidManifest.xml:44:17-85
-94-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\user\.gradle\caches\8.13\transforms\16bc442c163c85743c57551335b3b347\transformed\profileinstaller-1.4.0\AndroidManifest.xml:44:25-82
-95            </intent-filter>
-96            <intent-filter>
-96-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\user\.gradle\caches\8.13\transforms\16bc442c163c85743c57551335b3b347\transformed\profileinstaller-1.4.0\AndroidManifest.xml:46:13-48:29
-97                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
-97-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\user\.gradle\caches\8.13\transforms\16bc442c163c85743c57551335b3b347\transformed\profileinstaller-1.4.0\AndroidManifest.xml:47:17-88
-97-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\user\.gradle\caches\8.13\transforms\16bc442c163c85743c57551335b3b347\transformed\profileinstaller-1.4.0\AndroidManifest.xml:47:25-85
-98            </intent-filter>
-99            <intent-filter>
-99-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\user\.gradle\caches\8.13\transforms\16bc442c163c85743c57551335b3b347\transformed\profileinstaller-1.4.0\AndroidManifest.xml:49:13-51:29
-100                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
-100-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\user\.gradle\caches\8.13\transforms\16bc442c163c85743c57551335b3b347\transformed\profileinstaller-1.4.0\AndroidManifest.xml:50:17-95
-100-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\user\.gradle\caches\8.13\transforms\16bc442c163c85743c57551335b3b347\transformed\profileinstaller-1.4.0\AndroidManifest.xml:50:25-92
-101            </intent-filter>
-102        </receiver>
-103    </application>
-104
-105</manifest>
+69        <activity
+69-->[androidx.compose.ui:ui-tooling-android:1.10.4] C:\Users\user\.gradle\caches\8.13\transforms\bcc622870e7721179b2af49c0a2fb69f\transformed\ui-tooling\AndroidManifest.xml:23:9-25:39
+70            android:name="androidx.compose.ui.tooling.PreviewActivity"
+70-->[androidx.compose.ui:ui-tooling-android:1.10.4] C:\Users\user\.gradle\caches\8.13\transforms\bcc622870e7721179b2af49c0a2fb69f\transformed\ui-tooling\AndroidManifest.xml:24:13-71
+71            android:exported="true" />
+71-->[androidx.compose.ui:ui-tooling-android:1.10.4] C:\Users\user\.gradle\caches\8.13\transforms\bcc622870e7721179b2af49c0a2fb69f\transformed\ui-tooling\AndroidManifest.xml:25:13-36
+72
+73        <uses-library
+73-->[androidx.window:window:1.5.0] C:\Users\user\.gradle\caches\8.13\transforms\303eb2d27bfe045bb1c68a0c9d74fef5\transformed\window-1.5.0\AndroidManifest.xml:23:9-25:40
+74            android:name="androidx.window.extensions"
+74-->[androidx.window:window:1.5.0] C:\Users\user\.gradle\caches\8.13\transforms\303eb2d27bfe045bb1c68a0c9d74fef5\transformed\window-1.5.0\AndroidManifest.xml:24:13-54
+75            android:required="false" />
+75-->[androidx.window:window:1.5.0] C:\Users\user\.gradle\caches\8.13\transforms\303eb2d27bfe045bb1c68a0c9d74fef5\transformed\window-1.5.0\AndroidManifest.xml:25:13-37
+76        <uses-library
+76-->[androidx.window:window:1.5.0] C:\Users\user\.gradle\caches\8.13\transforms\303eb2d27bfe045bb1c68a0c9d74fef5\transformed\window-1.5.0\AndroidManifest.xml:26:9-28:40
+77            android:name="androidx.window.sidecar"
+77-->[androidx.window:window:1.5.0] C:\Users\user\.gradle\caches\8.13\transforms\303eb2d27bfe045bb1c68a0c9d74fef5\transformed\window-1.5.0\AndroidManifest.xml:27:13-51
+78            android:required="false" />
+78-->[androidx.window:window:1.5.0] C:\Users\user\.gradle\caches\8.13\transforms\303eb2d27bfe045bb1c68a0c9d74fef5\transformed\window-1.5.0\AndroidManifest.xml:28:13-37
+79
+80        <provider
+80-->[androidx.emoji2:emoji2:1.4.0] C:\Users\user\.gradle\caches\8.13\transforms\9d0f614711e42a641bc8d4342a60e599\transformed\emoji2-1.4.0\AndroidManifest.xml:24:9-32:20
+81            android:name="androidx.startup.InitializationProvider"
+81-->[androidx.emoji2:emoji2:1.4.0] C:\Users\user\.gradle\caches\8.13\transforms\9d0f614711e42a641bc8d4342a60e599\transformed\emoji2-1.4.0\AndroidManifest.xml:25:13-67
+82            android:authorities="com.apexdash.app.androidx-startup"
+82-->[androidx.emoji2:emoji2:1.4.0] C:\Users\user\.gradle\caches\8.13\transforms\9d0f614711e42a641bc8d4342a60e599\transformed\emoji2-1.4.0\AndroidManifest.xml:26:13-68
+83            android:exported="false" >
+83-->[androidx.emoji2:emoji2:1.4.0] C:\Users\user\.gradle\caches\8.13\transforms\9d0f614711e42a641bc8d4342a60e599\transformed\emoji2-1.4.0\AndroidManifest.xml:27:13-37
+84            <meta-data
+84-->[androidx.emoji2:emoji2:1.4.0] C:\Users\user\.gradle\caches\8.13\transforms\9d0f614711e42a641bc8d4342a60e599\transformed\emoji2-1.4.0\AndroidManifest.xml:29:13-31:52
+85                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+85-->[androidx.emoji2:emoji2:1.4.0] C:\Users\user\.gradle\caches\8.13\transforms\9d0f614711e42a641bc8d4342a60e599\transformed\emoji2-1.4.0\AndroidManifest.xml:30:17-75
+86                android:value="androidx.startup" />
+86-->[androidx.emoji2:emoji2:1.4.0] C:\Users\user\.gradle\caches\8.13\transforms\9d0f614711e42a641bc8d4342a60e599\transformed\emoji2-1.4.0\AndroidManifest.xml:31:17-49
+87            <meta-data
+87-->[androidx.lifecycle:lifecycle-process:2.9.4] C:\Users\user\.gradle\caches\8.13\transforms\a2005f2236213720b50646bf7746f925\transformed\lifecycle-process-2.9.4\AndroidManifest.xml:29:13-31:52
+88                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+88-->[androidx.lifecycle:lifecycle-process:2.9.4] C:\Users\user\.gradle\caches\8.13\transforms\a2005f2236213720b50646bf7746f925\transformed\lifecycle-process-2.9.4\AndroidManifest.xml:30:17-78
+89                android:value="androidx.startup" />
+89-->[androidx.lifecycle:lifecycle-process:2.9.4] C:\Users\user\.gradle\caches\8.13\transforms\a2005f2236213720b50646bf7746f925\transformed\lifecycle-process-2.9.4\AndroidManifest.xml:31:17-49
+90            <meta-data
+90-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\user\.gradle\caches\8.13\transforms\16bc442c163c85743c57551335b3b347\transformed\profileinstaller-1.4.0\AndroidManifest.xml:29:13-31:52
+91                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+91-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\user\.gradle\caches\8.13\transforms\16bc442c163c85743c57551335b3b347\transformed\profileinstaller-1.4.0\AndroidManifest.xml:30:17-85
+92                android:value="androidx.startup" />
+92-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\user\.gradle\caches\8.13\transforms\16bc442c163c85743c57551335b3b347\transformed\profileinstaller-1.4.0\AndroidManifest.xml:31:17-49
+93        </provider>
+94
+95        <receiver
+95-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\user\.gradle\caches\8.13\transforms\16bc442c163c85743c57551335b3b347\transformed\profileinstaller-1.4.0\AndroidManifest.xml:34:9-52:20
+96            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+96-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\user\.gradle\caches\8.13\transforms\16bc442c163c85743c57551335b3b347\transformed\profileinstaller-1.4.0\AndroidManifest.xml:35:13-76
+97            android:directBootAware="false"
+97-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\user\.gradle\caches\8.13\transforms\16bc442c163c85743c57551335b3b347\transformed\profileinstaller-1.4.0\AndroidManifest.xml:36:13-44
+98            android:enabled="true"
+98-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\user\.gradle\caches\8.13\transforms\16bc442c163c85743c57551335b3b347\transformed\profileinstaller-1.4.0\AndroidManifest.xml:37:13-35
+99            android:exported="true"
+99-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\user\.gradle\caches\8.13\transforms\16bc442c163c85743c57551335b3b347\transformed\profileinstaller-1.4.0\AndroidManifest.xml:38:13-36
+100            android:permission="android.permission.DUMP" >
+100-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\user\.gradle\caches\8.13\transforms\16bc442c163c85743c57551335b3b347\transformed\profileinstaller-1.4.0\AndroidManifest.xml:39:13-57
+101            <intent-filter>
+101-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\user\.gradle\caches\8.13\transforms\16bc442c163c85743c57551335b3b347\transformed\profileinstaller-1.4.0\AndroidManifest.xml:40:13-42:29
+102                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+102-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\user\.gradle\caches\8.13\transforms\16bc442c163c85743c57551335b3b347\transformed\profileinstaller-1.4.0\AndroidManifest.xml:41:17-91
+102-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\user\.gradle\caches\8.13\transforms\16bc442c163c85743c57551335b3b347\transformed\profileinstaller-1.4.0\AndroidManifest.xml:41:25-88
+103            </intent-filter>
+104            <intent-filter>
+104-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\user\.gradle\caches\8.13\transforms\16bc442c163c85743c57551335b3b347\transformed\profileinstaller-1.4.0\AndroidManifest.xml:43:13-45:29
+105                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+105-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\user\.gradle\caches\8.13\transforms\16bc442c163c85743c57551335b3b347\transformed\profileinstaller-1.4.0\AndroidManifest.xml:44:17-85
+105-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\user\.gradle\caches\8.13\transforms\16bc442c163c85743c57551335b3b347\transformed\profileinstaller-1.4.0\AndroidManifest.xml:44:25-82
+106            </intent-filter>
+107            <intent-filter>
+107-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\user\.gradle\caches\8.13\transforms\16bc442c163c85743c57551335b3b347\transformed\profileinstaller-1.4.0\AndroidManifest.xml:46:13-48:29
+108                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+108-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\user\.gradle\caches\8.13\transforms\16bc442c163c85743c57551335b3b347\transformed\profileinstaller-1.4.0\AndroidManifest.xml:47:17-88
+108-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\user\.gradle\caches\8.13\transforms\16bc442c163c85743c57551335b3b347\transformed\profileinstaller-1.4.0\AndroidManifest.xml:47:25-85
+109            </intent-filter>
+110            <intent-filter>
+110-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\user\.gradle\caches\8.13\transforms\16bc442c163c85743c57551335b3b347\transformed\profileinstaller-1.4.0\AndroidManifest.xml:49:13-51:29
+111                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+111-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\user\.gradle\caches\8.13\transforms\16bc442c163c85743c57551335b3b347\transformed\profileinstaller-1.4.0\AndroidManifest.xml:50:17-95
+111-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\user\.gradle\caches\8.13\transforms\16bc442c163c85743c57551335b3b347\transformed\profileinstaller-1.4.0\AndroidManifest.xml:50:25-92
+112            </intent-filter>
+113        </receiver>
+114    </application>
+115
+116</manifest>

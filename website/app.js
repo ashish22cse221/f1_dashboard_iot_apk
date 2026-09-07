@@ -1,6 +1,63 @@
 const API_BASE = "https://api.jolpi.ca/ergast/f1";
 const CACHE_KEY = "apexdash.web.cache.v1";
 
+// Resolve assets from this script so music also works on nested website pages.
+const musicRoot = new URL("../IMAGES/", document.currentScript.src);
+const musicTracks = ["BGM 1.mp3", "BGM2.mp3"];
+const music = new Audio();
+music.preload = "none";
+music.volume = 0.3;
+let musicIndex = 0;
+let musicEnabled = true;
+let musicPending = false;
+try { musicEnabled = localStorage.getItem("apexdash.bgm") !== "off"; } catch {}
+music.src = new URL(musicTracks[musicIndex], musicRoot).href;
+const musicToggle = document.createElement("button");
+musicToggle.type = "button";
+musicToggle.className = "bgm-toggle";
+document.body.append(musicToggle);
+function updateMusicToggle() {
+  const playing = !music.paused && !music.ended;
+  musicToggle.setAttribute("aria-pressed", String(playing));
+  const label = playing ? "Turn background music off" : "Turn background music on";
+  musicToggle.setAttribute("aria-label", label);
+  musicToggle.title = label;
+  musicToggle.innerHTML = `<span class="material-symbols-outlined" aria-hidden="true">${playing ? "volume_up" : "volume_off"}</span><span>${playing ? "BGM ON" : "BGM OFF"}</span>`;
+}
+async function startMusic() {
+  if (!musicEnabled || musicPending) return;
+  musicPending = true;
+  try {
+    await music.play();
+    if (!musicEnabled) music.pause();
+  } catch {
+    // Audible autoplay may require a user gesture. The toggle remains available.
+  } finally {
+    musicPending = false;
+    updateMusicToggle();
+  }
+}
+music.addEventListener("ended", () => {
+  musicIndex = (musicIndex + 1) % musicTracks.length;
+  music.src = new URL(musicTracks[musicIndex], musicRoot).href;
+  startMusic();
+});
+for (const event of ["play", "pause", "error"]) music.addEventListener(event, updateMusicToggle);
+musicToggle.addEventListener("click", () => {
+  musicEnabled = music.paused;
+  try { localStorage.setItem("apexdash.bgm", musicEnabled ? "on" : "off"); } catch {}
+  if (musicEnabled) startMusic();
+  else music.pause();
+  updateMusicToggle();
+});
+function unlockMusic(event) {
+  if (!musicToggle.contains(event.target) && music.paused) startMusic();
+}
+document.addEventListener("click", unlockMusic);
+document.addEventListener("keydown", unlockMusic);
+updateMusicToggle();
+startMusic();
+
 const fallback = {
   nextRace: {
     round: "12",

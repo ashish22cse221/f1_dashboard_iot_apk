@@ -8,6 +8,14 @@
             </map>
     </map>
     <map id="UnusedResources">
+        <location id="R.drawable.ic_launcher_foreground"
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/drawable/ic_launcher_foreground.xml"
+            line="2"
+            column="1"
+            startOffset="39"
+            endLine="13"
+            endColumn="10"
+            endOffset="501"/>
         <location id="R.string.app_name"
             file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values/strings.xml"
             line="3"
@@ -18,7 +26,7 @@
             endOffset="78"/>
         <entry
             name="model"
-            string="color[launcher_background(U)],drawable[ic_launcher_foreground(U)],mipmap[ic_launcher(U),ic_launcher_round(U)],string[app_name(D)],style[Theme_ApexDash(U)];2^0^1,3^0^1;;;"/>
+            string="color[launcher_background(U)],drawable[ic_launcher_foreground(D),app_logo(U),bg(U),fg(U)],font[top_show(R)],mipmap[ic_launcher(U),ic_launcher_round(U)],raw[bgm_1(U),bgm_2(U),intro(U)],string[app_name(D)],style[Theme_ApexDash(U)],xml[file_paths(U)];6^0^2,7^0^2;;;"/>
     </map>
 
 </incidents>

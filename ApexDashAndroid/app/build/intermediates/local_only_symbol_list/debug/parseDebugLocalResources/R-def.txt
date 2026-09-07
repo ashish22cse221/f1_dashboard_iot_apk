@@ -1,8 +1,16 @@
 R_DEF: Internal format may change without notice
 local
 color launcher_background
+drawable app_logo
+drawable bg
+drawable fg
 drawable ic_launcher_foreground
+font top_show
 mipmap ic_launcher
 mipmap ic_launcher_round
+raw bgm_1
+raw bgm_2
+raw intro
 string app_name
 style Theme.ApexDash
+xml file_paths
