@@ -49,27 +49,7 @@
 .app-download img { flex-shrink: 0; object-fit: contain; border-radius: 12px; background: #101114; }
 .app-download strong { display: block; margin: 5px 0; font-size: 18px; }
 .app-download small { display: block; font-size: 10px; letter-spacing: 1px; }
-.app-download:focus-visible, .bgm-toggle:focus-visible { outline: 3px solid var(--cyan); outline-offset: 5px; }
-.bgm-toggle {
-  position: fixed;
-  right: 18px;
-  bottom: 18px;
-  z-index: 40;
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  min-height: 44px;
-  padding: 9px 12px;
-  border: 1px solid var(--line);
-  border-radius: 24px;
-  background: #111216;
-  color: var(--muted);
-  box-shadow: 0 4px 18px #0008;
-  cursor: pointer;
-  font-size: 11px;
-}
-.bgm-toggle[aria-pressed="true"] { color: var(--cyan); border-color: var(--cyan); }
-@media (max-width: 980px) { .bgm-toggle { bottom: calc(76px + env(safe-area-inset-bottom)); } }
+.app-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; }
 @media (max-width: 420px) {
   .app-download { padding: 14px; gap: 10px; width: 100%; }
   .app-download img { width: 44px; height: 44px; }

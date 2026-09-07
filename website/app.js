@@ -1,62 +1,6 @@
 const API_BASE = "https://api.jolpi.ca/ergast/f1";
 const CACHE_KEY = "apexdash.web.cache.v1";
 
-// Resolve assets from this script so music also works on nested website pages.
-const musicRoot = new URL("../IMAGES/", document.currentScript.src);
-const musicTracks = ["BGM 1.mp3", "BGM2.mp3"];
-const music = new Audio();
-music.preload = "none";
-music.volume = 0.3;
-let musicIndex = 0;
-let musicEnabled = true;
-let musicPending = false;
-try { musicEnabled = localStorage.getItem("apexdash.bgm") !== "off"; } catch {}
-music.src = new URL(musicTracks[musicIndex], musicRoot).href;
-const musicToggle = document.createElement("button");
-musicToggle.type = "button";
-musicToggle.className = "bgm-toggle";
-document.body.append(musicToggle);
-function updateMusicToggle() {
-  const playing = !music.paused && !music.ended;
-  musicToggle.setAttribute("aria-pressed", String(playing));
-  const label = playing ? "Turn background music off" : "Turn background music on";
-  musicToggle.setAttribute("aria-label", label);
-  musicToggle.title = label;
-  musicToggle.innerHTML = `<span class="material-symbols-outlined" aria-hidden="true">${playing ? "volume_up" : "volume_off"}</span><span>${playing ? "BGM ON" : "BGM OFF"}</span>`;
-}
-async function startMusic() {
-  if (!musicEnabled || musicPending) return;
-  musicPending = true;
-  try {
-    await music.play();
-    if (!musicEnabled) music.pause();
-  } catch {
-    // Audible autoplay may require a user gesture. The toggle remains available.
-  } finally {
-    musicPending = false;
-    updateMusicToggle();
-  }
-}
-music.addEventListener("ended", () => {
-  musicIndex = (musicIndex + 1) % musicTracks.length;
-  music.src = new URL(musicTracks[musicIndex], musicRoot).href;
-  startMusic();
-});
-for (const event of ["play", "pause", "error"]) music.addEventListener(event, updateMusicToggle);
-musicToggle.addEventListener("click", () => {
-  musicEnabled = music.paused;
-  try { localStorage.setItem("apexdash.bgm", musicEnabled ? "on" : "off"); } catch {}
-  if (musicEnabled) startMusic();
-  else music.pause();
-  updateMusicToggle();
-});
-function unlockMusic(event) {
-  if (!musicToggle.contains(event.target) && music.paused) startMusic();
-}
-document.addEventListener("click", unlockMusic);
-document.addEventListener("keydown", unlockMusic);
-updateMusicToggle();
-startMusic();
 
 const fallback = {
   nextRace: {
@@ -219,6 +163,7 @@ function parseQualifying(root) {
 }
 
 function render(data, statusLabel) {
+  setupPodiumExport(data);
   setText("[data-next-name]", data.nextRace?.name || "Next race unavailable");
   setText("[data-next-place]", `${data.nextRace?.circuit || "TBC"} | ${data.nextRace?.locality || "TBC"}, ${data.nextRace?.country || "TBC"}`);
   setCountdown(data.nextRace);
@@ -232,6 +177,22 @@ function render(data, statusLabel) {
   renderStandings(data);
   renderCalendar(data);
   renderDriversPage(data);
+}
+
+function setupPodiumExport(data) {
+  document.querySelectorAll(".export-podium").forEach((button) => {
+    button.onclick = () => {
+      const canvas = document.createElement("canvas"); canvas.width = 1080; canvas.height = 1920;
+      const ctx = canvas.getContext("2d");
+      const gradient = ctx.createLinearGradient(0, 0, 1080, 1920); gradient.addColorStop(0, "#090b12"); gradient.addColorStop(1, "#9d0904"); ctx.fillStyle = gradient; ctx.fillRect(0, 0, 1080, 1920);
+      ctx.fillStyle = "#00e3fd"; ctx.font = "700 34px Arial"; ctx.fillText("APEX DASH / PODIUM", 72, 100);
+      ctx.fillStyle = "#ffffff"; ctx.font = "italic 700 92px Arial"; ctx.fillText((data.winner?.raceName || "LATEST RACE").toUpperCase(), 72, 240);
+      ctx.font = "700 42px Arial"; ctx.fillText("TOP THREE FINISHERS", 72, 330);
+      (data.drivers || []).slice(0, 3).forEach((driver, index) => { const y = 560 + index * 300; ctx.fillStyle = index === 0 ? "#ffbd38" : "#ffffff"; ctx.font = "700 110px Arial"; ctx.fillText(String(index + 1).padStart(2, "0"), 80, y); ctx.fillStyle = "#fff4f1"; ctx.font = "700 52px Arial"; ctx.fillText(driver.name, 260, y - 12); ctx.fillStyle = "#aeb2ba"; ctx.font = "32px Arial"; ctx.fillText(driver.team || "", 260, y + 42); });
+      ctx.fillStyle = "#ffffff"; ctx.font = "700 28px Arial"; ctx.fillText("APEX DASH • F1 SMART DASHBOARD", 72, 1810);
+      const link = document.createElement("a"); link.download = "apexdash-podium-story.png"; link.href = canvas.toDataURL("image/png"); link.click();
+    };
+  });
 }
 
 function renderDriverStrip(drivers) {
